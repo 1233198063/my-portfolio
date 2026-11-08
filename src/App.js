@@ -8,8 +8,11 @@ import Credentials from "./components/Credentials";
 import Archive from "./components/Archive";
 import Contact from "./components/Contact";
 import SwallowCursor from "./components/SwallowCursor";
+import useMagnetic from "./hooks/useMagnetic";
 
 function App() {
+  useMagnetic();
+
   return (
     <>
       <Atmosphere />

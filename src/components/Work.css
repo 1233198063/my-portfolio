@@ -170,7 +170,34 @@
 @media (prefers-reduced-motion: no-preference) {
   .project__visual {
     clip-path: circle(100% at 50% 50%);
-    transition: clip-path 1600ms var(--ease-out) 120ms;
+    transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: clip-path 1600ms var(--ease-out) 120ms, transform 800ms var(--ease-out);
+  }
+
+  /* Held down, the frame settles flat quickly so a drag inside the demo lands true */
+  .project__visual.is-pressed {
+    transition: clip-path 1600ms var(--ease-out) 120ms, transform 160ms var(--ease-out);
+  }
+
+  /* A glare on the glass follows the pointer (useFrameTilt.js) */
+  .project__visual::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(
+      circle at var(--gx, 70%) var(--gy, 0%),
+      rgba(var(--beam-rgb), 0.14),
+      transparent 55%
+    );
+    mix-blend-mode: screen;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-slow) ease;
+  }
+
+  .project__visual.is-tilting::after {
+    opacity: 1;
   }
 
   .project.reveal:not(.is-visible) .project__visual {

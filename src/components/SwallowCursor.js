@@ -18,9 +18,17 @@ const FLIP_SPEED = 0.2; // px/ms of horizontal motion needed to turn the side vi
 const FLAP_SPEED = 0.5; // px/ms; faster than this and the wings beat
 const FLAP_HOLD_MS = 280;
 const SETTLE_MS = 2200; // keep animating this long after the last movement
+const PERCH_PITCH = (-8 * Math.PI) / 180; // over something clickable it settles almost level
+const LOOP_AFTER_MS = 6000; // side view: left still this long, it flies a small loop
+const LOOP_EVERY_MS = 16000; // and another this often while the pointer stays put
+const LOOP_MS = 1500;
+const LOOP_RADIUS = 16; // px
+const DART_MS = 420; // a click: a short dash forward with a few wingbeats
+const RIPPLE_MS = 1300; // the ripple of light a click leaves behind
+const MAX_RIPPLES = 6;
 
 const CLICKABLE =
-  'a[href], button:not(:disabled), [role="button"], [role="switch"], label, summary, select:not(:disabled)';
+  'a[href], button:not(:disabled), [role="button"], [role="switch"], label, summary, select:not(:disabled), [data-cursor="pointer"]';
 const TEXT_FIELD =
   'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]):not([type="reset"]), textarea, [contenteditable="true"]';
 
@@ -108,14 +116,18 @@ function SideSwallow() {
 
 // A small ink swallow replaces the mouse pointer. It flies with the pointer's motion, beats its
 // wings when moving fast, glides and returns to rest when still, and carries a spark of light at
-// its beak over anything clickable. Mouse only: touch, forced-colors and non-hover devices keep
-// the system cursor. Under reduced motion it follows the pointer but holds its rest pose.
+// its beak over anything clickable, where it settles as if perched. A click sends it darting
+// forward and leaves a ripple of light, like a drop on water; left alone for a while, the side
+// view flies a small loop. Mouse only: touch, forced-colors and non-hover devices keep the system
+// cursor. Under reduced motion it follows the pointer but holds its rest pose, with no ripples.
 export default function SwallowCursor({ view = "side" }) {
   const reduced = usePrefersReducedMotion();
   const ref = useRef(null);
+  const ripplesRef = useRef(null);
 
   useEffect(() => {
     const el = ref.current;
+    const ripples = ripplesRef.current;
     if (!el || typeof window.matchMedia !== "function") return undefined;
     if (
       !window.matchMedia("(hover: hover) and (pointer: fine)").matches ||
@@ -142,24 +154,52 @@ export default function SwallowCursor({ view = "side" }) {
       lastTime: 0,
       lastMove: 0,
       flapUntil: 0,
+      // idle loop (side view): when it started, and the offset and extra turn it adds
+      loopStart: 0,
+      ox: 0,
+      oy: 0,
+      spin: 0,
     };
     let frame = 0;
+    let loopTimer = 0;
+    let dartTimer = 0;
 
     const render = () => {
       frame = 0;
       const now = performance.now();
       const idle = now - s.lastMove > IDLE_MS;
+      const perched = el.classList.contains("is-pointer");
       let pose;
       if (side) {
         if (!reduced) {
           if (idle) {
             s.facingTarget = -1;
-            s.pitchTarget = SIDE_REST_PITCH;
+            s.pitchTarget = perched ? PERCH_PITCH : SIDE_REST_PITCH;
           }
           s.facing += (s.facingTarget - s.facing) * FLIP_EASE;
           s.pitch += (s.pitchTarget - s.pitch) * TURN_EASE;
         }
-        pose = `scale(${s.facing.toFixed(3)}, 1) rotate(${s.pitch.toFixed(4)}rad)`;
+        if (s.loopStart) {
+          const p = Math.min(1, (now - s.loopStart) / LOOP_MS);
+          const theta = Math.PI * (1 - Math.cos(Math.PI * p)); // 0 to 2π, easing in and out
+          // In the bird's own frame (facing right, nose at rest pitch): forward, up and over, back.
+          const fx = LOOP_RADIUS * Math.sin(theta);
+          const fy = -LOOP_RADIUS * (1 - Math.cos(theta));
+          const a = SIDE_REST_PITCH;
+          s.ox = s.facing * (fx * Math.cos(a) - fy * Math.sin(a));
+          s.oy = fx * Math.sin(a) + fy * Math.cos(a);
+          s.spin = -theta;
+          s.flapUntil = now + 120;
+          if (p >= 1) {
+            s.loopStart = 0;
+            s.spin = 0;
+            loopTimer = window.setTimeout(startLoop, LOOP_EVERY_MS);
+          }
+        } else {
+          s.ox *= 0.6;
+          s.oy *= 0.6;
+        }
+        pose = `scale(${s.facing.toFixed(3)}, 1) rotate(${(s.pitch + s.spin).toFixed(4)}rad)`;
       } else {
         if (!reduced) {
           if (idle) s.target = TOP_REST_HEADING;
@@ -168,12 +208,46 @@ export default function SwallowCursor({ view = "side" }) {
         pose = `rotate(${s.angle.toFixed(4)}rad)`;
       }
       el.classList.toggle("is-flying", !reduced && now < s.flapUntil);
-      el.style.transform = `translate3d(${s.x}px, ${s.y}px, 0) ${pose}`;
-      if (now - s.lastMove < SETTLE_MS) frame = requestAnimationFrame(render);
+      el.style.transform = `translate3d(${(s.x + s.ox).toFixed(1)}px, ${(s.y + s.oy).toFixed(1)}px, 0) ${pose}`;
+      const busy =
+        now - s.lastMove < SETTLE_MS || s.loopStart || now < s.flapUntil || Math.abs(s.ox) + Math.abs(s.oy) > 0.3;
+      if (busy) frame = requestAnimationFrame(render);
     };
 
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(render);
+    };
+
+    // A loop only starts from a calm rest: not perched on a button, not over text, not away.
+    function startLoop() {
+      if (["is-pointer", "is-text", "is-away"].some((name) => el.classList.contains(name))) {
+        loopTimer = window.setTimeout(startLoop, LOOP_EVERY_MS);
+        return;
+      }
+      s.loopStart = performance.now();
+      schedule();
+    }
+
+    // Moving again ends a loop where it is: the turn so far folds into the pitch, which then
+    // eases back, and the offset drains away in render().
+    const cancelLoop = () => {
+      window.clearTimeout(loopTimer);
+      if (s.loopStart) {
+        s.pitch = Math.atan2(Math.sin(s.pitch + s.spin), Math.cos(s.pitch + s.spin));
+        s.spin = 0;
+        s.loopStart = 0;
+      }
+      if (side && !reduced) loopTimer = window.setTimeout(startLoop, LOOP_AFTER_MS);
+    };
+
+    const addRipple = (x, y) => {
+      while (ripples.childElementCount >= MAX_RIPPLES) ripples.firstElementChild.remove();
+      const ripple = document.createElement("span");
+      ripple.className = "swallow-ripple";
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+      ripples.appendChild(ripple);
+      window.setTimeout(() => ripple.remove(), RIPPLE_MS);
     };
 
     const onMove = (event) => {
@@ -202,6 +276,7 @@ export default function SwallowCursor({ view = "side" }) {
       s.y = event.clientY;
       s.lastTime = event.timeStamp;
       s.lastMove = performance.now();
+      cancelLoop();
 
       if (!root.classList.contains("has-swallow")) root.classList.add("has-swallow");
       el.classList.remove("is-away");
@@ -221,7 +296,19 @@ export default function SwallowCursor({ view = "side" }) {
       if (!event.relatedTarget) el.classList.add("is-away"); // left the window
     };
     const onDown = (event) => {
-      if (event.pointerType === "mouse") el.classList.add("is-down");
+      if (event.pointerType !== "mouse") return;
+      el.classList.add("is-down");
+      if (reduced || event.button !== 0) return;
+      addRipple(event.clientX, event.clientY);
+      // Restart the dart even on a quick second click.
+      el.classList.remove("is-darting");
+      void el.offsetWidth;
+      el.classList.add("is-darting");
+      window.clearTimeout(dartTimer);
+      dartTimer = window.setTimeout(() => el.classList.remove("is-darting"), DART_MS);
+      s.flapUntil = performance.now() + DART_MS;
+      cancelLoop();
+      schedule();
     };
     const onUp = () => el.classList.remove("is-down");
 
@@ -234,6 +321,9 @@ export default function SwallowCursor({ view = "side" }) {
 
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(loopTimer);
+      window.clearTimeout(dartTimer);
+      ripples.replaceChildren();
       window.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerover", onOver);
       document.removeEventListener("pointerout", onOut);
@@ -245,20 +335,23 @@ export default function SwallowCursor({ view = "side" }) {
   }, [reduced, view]);
 
   return (
-    <div ref={ref} className={`swallow swallow--${view}`} aria-hidden="true">
-      <div className="swallow__bird">
-        <svg viewBox="-40 -22 44 44" focusable="false">
-          <defs>
-            <radialGradient id="swallow-wash" cx="-11" cy="0" r="27" gradientUnits="userSpaceOnUse">
-              <stop offset="0" style={{ stopColor: "var(--swallow-ink)", stopOpacity: 1 }} />
-              <stop offset="0.55" style={{ stopColor: "var(--swallow-ink)", stopOpacity: 0.96 }} />
-              <stop offset="1" style={{ stopColor: "var(--swallow-ink)", stopOpacity: 0.62 }} />
-            </radialGradient>
-          </defs>
-          {view === "side" ? <SideSwallow /> : <TopSwallow />}
-          <circle className="swallow__spark" cx="1.1" cy="0" r="2.5" />
-        </svg>
+    <>
+      <div ref={ripplesRef} className="swallow-ripples" aria-hidden="true" />
+      <div ref={ref} className={`swallow swallow--${view}`} aria-hidden="true">
+        <div className="swallow__bird">
+          <svg viewBox="-40 -22 44 44" focusable="false">
+            <defs>
+              <radialGradient id="swallow-wash" cx="-11" cy="0" r="27" gradientUnits="userSpaceOnUse">
+                <stop offset="0" style={{ stopColor: "var(--swallow-ink)", stopOpacity: 1 }} />
+                <stop offset="0.55" style={{ stopColor: "var(--swallow-ink)", stopOpacity: 0.96 }} />
+                <stop offset="1" style={{ stopColor: "var(--swallow-ink)", stopOpacity: 0.62 }} />
+              </radialGradient>
+            </defs>
+            {view === "side" ? <SideSwallow /> : <TopSwallow />}
+            <circle className="swallow__spark" cx="1.1" cy="0" r="2.5" />
+          </svg>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

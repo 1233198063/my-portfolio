@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import { featuredProjects } from "../data/content";
+import useFrameTilt from "../hooks/useFrameTilt";
 import Reveal from "./Reveal";
 import ProjectVisual from "./ProjectVisuals";
 import Stats from "./Stats";
@@ -16,13 +18,15 @@ function ProjectLink({ href, label }) {
 
 function FeaturedProject({ project, index }) {
   const number = String(index + 1).padStart(2, "0");
+  const visualRef = useRef(null);
+  useFrameTilt(visualRef);
   return (
     <Reveal
       as="article"
       className={`project${index % 2 === 1 ? " project--flip" : ""}`}
       aria-labelledby={`${project.id}-title`}
     >
-      <div className="project__visual">
+      <div ref={visualRef} className="project__visual">
         <ProjectVisual name={project.visual} />
       </div>
 

@@ -359,3 +359,62 @@
     animation: none;
   }
 }
+
+/* ---------- Answering the pointer ---------- */
+/* Letters catch the pointer's light: --k (0 to 1) comes from useLetterLight.js */
+.hero__title { --lt-base: var(--color-text); }
+.hero__em { --lt-base: var(--color-text-soft); }
+.hero__lit { --lt-base: var(--color-light-ink); }
+
+.hero__letter {
+  display: inline-block;
+  color: color-mix(in srgb, var(--color-light-ink) calc(var(--k, 0) * 85%), var(--lt-base));
+  transform: translateY(calc(var(--k, 0) * -0.07em));
+  transition: color 500ms var(--ease-out), transform 700ms var(--ease-out);
+}
+
+/* Only the sun takes clicks in the picture. Each click sinks it a step (--dusk, 0 to 3, set
+   in HeroAperture.js); the sky warms and the light on the water deepens as it goes down. */
+.aperture__scene {
+  pointer-events: none;
+}
+
+.ap-sun-hit {
+  fill: transparent;
+  pointer-events: all;
+  cursor: pointer;
+}
+
+.ap-sun-set {
+  transform: translateY(calc(var(--dusk, 0) * 9px));
+  transition: transform 1600ms var(--ease-out);
+}
+
+.ap-sun-set .ap-sun > circle {
+  transition: filter var(--duration-base) ease;
+}
+
+.ap-sun-set:has(.ap-sun-hit:hover) .ap-sun > circle {
+  filter: brightness(1.12);
+}
+
+.ap-dusk {
+  opacity: calc(var(--dusk, 0) * 0.16);
+  transition: opacity 1600ms ease;
+}
+
+.ap-column {
+  opacity: calc(0.5 + var(--dusk, 0) * 0.12);
+  transition: opacity 1600ms ease;
+}
+
+/* The rays leave from the sun, so they sink with it (9 of the drawing's 540 units a step) */
+.aperture__rays {
+  top: calc(59.6% + var(--dusk, 0) * 1.667%);
+  transition: top 1600ms var(--ease-out), transform 700ms var(--ease-out);
+}
+
+/* A bird the pointer comes close to beats its wings faster until it has glided clear */
+.ap-shy.is-startled .ap-bird__wings {
+  animation-duration: 520ms;
+}

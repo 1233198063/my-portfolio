@@ -1,19 +1,28 @@
 import { useRef } from "react";
 import { profile } from "../data/content";
 import usePointerParallax from "../hooks/usePointerParallax";
+import useLetterLight from "../hooks/useLetterLight";
 import HeroAperture from "./HeroAperture";
 import "./Hero.css";
 
-// Each word comes into focus on its own delay (--i) for a staggered headline entrance.
+const HEADLINE = "Interfaces that make complicated work feel calm.";
+
+// Each word comes into focus on its own delay (--i) for a staggered headline entrance. Its
+// letters are separate spans so they can catch the pointer's light (useLetterLight); the
+// heading's accessible text is the plain sentence, read once.
 const Word = ({ i, className = "", children }) => (
-  <span className={`hero__word ${className}`.trim()} style={{ "--i": i }}>
-    {children}
+  <span className={`hero__word ${className}`.trim()} style={{ "--i": i }} aria-hidden="true">
+    {[...children].map((char, k) =>
+      char === " " ? " " : <span key={k} className="hero__letter">{char}</span>
+    )}
   </span>
 );
 
 export default function Hero() {
   const heroRef = useRef(null);
+  const titleRef = useRef(null);
   usePointerParallax(heroRef);
+  useLetterLight(titleRef);
 
   return (
     <section ref={heroRef} id="top" className="hero" aria-labelledby="hero-title">
@@ -24,7 +33,8 @@ export default function Hero() {
           </p>
 
           {/* "complicated work" recedes; "calm." is the one word the light falls on */}
-          <h1 id="hero-title" className="hero__title">
+          <h1 id="hero-title" ref={titleRef} className="hero__title">
+            <span className="sr-only">{HEADLINE}</span>
             <Word i={0}>Interfaces</Word>{" "}
             <Word i={1}>that</Word>{" "}
             <Word i={2}>make</Word>{" "}

@@ -1,6 +1,11 @@
+import { useEffect, useRef, useState } from "react";
+import usePrefersReducedMotion from "../hooks/usePrefersReducedMotion";
+
 // Decorative hero picture: a view through an arched window, the sun low over water.
 // Drawn in SVG so it follows the theme (dusk in dark, dawn in light) through the --scene-*
 // tokens. Layers carry a --depth that usePointerParallax (on the hero) turns into offsets.
+// Two small things answer the pointer: the birds veer away from it, and a click on the sun
+// lowers it a step toward the horizon (the fourth click brings it back up).
 
 const HORIZON = 330;
 const SUN = { x: 200, y: 322, r: 30 };
@@ -53,13 +58,94 @@ const BIRDS = [
   { y: 104, scale: 0.6, duration: "62s", delay: "-6s", flap: "1.9s", rest: 150 },
 ];
 
+const SHY_RADIUS = 80; // px: a bird closer than this to the pointer veers away
+const SHY_PUSH = 30; // px of swerve at the closest
+const SUN_STEPS = 4; // three steps down (Hero.css sinks the sun 9 units per step), then back up
+
+// Each bird swerves away from the pointer and glides back once it has passed. The swerve is a
+// spring toward a target offset, written to a wrapper so the CSS flight path is untouched.
+function useShyBirds(sceneRef, birdRefs) {
+  const reduced = usePrefersReducedMotion();
+
+  useEffect(() => {
+    const scene = sceneRef.current;
+    const canHover =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!scene || reduced || !canHover) return undefined;
+
+    const birds = BIRDS.map((bird, i) => ({
+      el: birdRefs.current[i],
+      wings: birdRefs.current[i].querySelector(".ap-bird__wings"),
+      scale: bird.scale,
+      x: 0,
+      y: 0,
+    }));
+    let point = null;
+    let frame = 0;
+
+    const step = () => {
+      frame = 0;
+      const unit = 400 / scene.getBoundingClientRect().width; // drawing units per screen pixel
+      const boxes = birds.map((b) => b.wings.getBoundingClientRect());
+      let moving = false;
+      birds.forEach((b, i) => {
+        // Where the bird would be without its swerve.
+        const bx = boxes[i].left + boxes[i].width / 2 - b.x;
+        const by = boxes[i].top + boxes[i].height / 2 - b.y;
+        let [tx, ty] = [0, 0];
+        if (point) {
+          const [dx, dy] = [bx - point.x, by - point.y];
+          const d = Math.hypot(dx, dy) || 1;
+          if (d < SHY_RADIUS) {
+            const push = (1 - d / SHY_RADIUS) * SHY_PUSH;
+            [tx, ty] = [(dx / d) * push, (dy / d) * push - push * 0.6]; // away, and up
+          }
+        }
+        b.x += (tx - b.x) * 0.12;
+        b.y += (ty - b.y) * 0.12;
+        if (Math.abs(b.x) + Math.abs(b.y) > 0.3 || tx || ty) moving = true;
+        b.el.style.transform =
+          `translate(${((b.x * unit) / b.scale).toFixed(2)}px, ${((b.y * unit) / b.scale).toFixed(2)}px)`;
+        b.el.classList.toggle("is-startled", Math.hypot(tx, ty) > 4);
+      });
+      if (moving || point) frame = requestAnimationFrame(step);
+    };
+
+    const onMove = (event) => {
+      const box = scene.getBoundingClientRect();
+      const near =
+        event.pointerType === "mouse" &&
+        event.clientX > box.left - SHY_RADIUS && event.clientX < box.right + SHY_RADIUS &&
+        event.clientY > box.top - SHY_RADIUS && event.clientY < box.bottom + SHY_RADIUS;
+      point = near ? { x: event.clientX, y: event.clientY } : null;
+      if (!frame && (near || birds.some((b) => b.x || b.y))) frame = requestAnimationFrame(step);
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onMove);
+      if (frame) cancelAnimationFrame(frame);
+      birds.forEach((b) => {
+        b.el.style.removeProperty("transform");
+        b.el.classList.remove("is-startled");
+      });
+    };
+  }, [sceneRef, birdRefs, reduced]);
+}
+
 const stop = (offset, color, opacity = 1) => (
   <stop offset={offset} style={{ stopColor: `var(${color})`, stopOpacity: opacity }} />
 );
 
 export default function HeroAperture() {
+  const sceneRef = useRef(null);
+  const birdRefs = useRef([]);
+  const [dusk, setDusk] = useState(0);
+  useShyBirds(sceneRef, birdRefs);
+
   return (
-    <figure className="aperture" aria-hidden="true">
+    <figure className="aperture" aria-hidden="true" style={{ "--dusk": dusk }}>
       <div className="aperture__halo" />
       <div className="aperture__rays" style={{ "--depth": -10 }}>
         {RAYS.map(([angle, strength, length]) => (
@@ -71,7 +157,7 @@ export default function HeroAperture() {
         ))}
       </div>
 
-      <svg className="aperture__scene" viewBox="0 0 400 540" focusable="false">
+      <svg ref={sceneRef} className="aperture__scene" viewBox="0 0 400 540" focusable="false">
         <defs>
           <linearGradient id="ap-sky" x1="0" y1="28" x2="0" y2={HORIZON} gradientUnits="userSpaceOnUse">
             {stop(0, "--scene-sky-top")}
@@ -88,6 +174,10 @@ export default function HeroAperture() {
             {stop(0.55, "--scene-sun-core")}
             {stop(1, "--scene-sun-edge")}
           </radialGradient>
+          <linearGradient id="ap-dusk" x1="0" y1="60" x2="0" y2={HORIZON} gradientUnits="userSpaceOnUse">
+            {stop(0, "--scene-sky-low", 0)}
+            {stop(1, "--scene-horizon", 1)}
+          </linearGradient>
           <radialGradient id="ap-halo">
             {stop(0, "--scene-horizon", 0.75)}
             {stop(0.4, "--scene-horizon", 0.25)}
@@ -106,28 +196,42 @@ export default function HeroAperture() {
 
         <g className="ap-scene" clipPath="url(#ap-window)">
           <rect x="-40" y="0" width="480" height={HORIZON + 1} fill="url(#ap-sky)" />
+          {/* The sky warms as the sun goes down */}
+          <rect className="ap-dusk" x="-40" y="0" width="480" height={HORIZON + 1} fill="url(#ap-dusk)" />
 
           <g className="ap-depth" style={{ "--depth": 3 }}>
-            <g className="ap-sun">
-              <circle cx={SUN.x} cy={SUN.y} r="170" fill="url(#ap-halo)" />
-              <circle cx={SUN.x} cy={SUN.y} r={SUN.r} fill="url(#ap-sun)" clipPath="url(#ap-above-water)" />
+            <g className="ap-sun-set">
+              <g className="ap-sun">
+                <circle cx={SUN.x} cy={SUN.y} r="170" fill="url(#ap-halo)" />
+                <circle cx={SUN.x} cy={SUN.y} r={SUN.r} fill="url(#ap-sun)" clipPath="url(#ap-above-water)" />
+              </g>
+              <circle
+                className="ap-sun-hit"
+                cx={SUN.x}
+                cy={SUN.y}
+                r={SUN.r + 12}
+                data-cursor="pointer"
+                onClick={() => setDusk((d) => (d + 1) % SUN_STEPS)}
+              />
             </g>
           </g>
 
-          {BIRDS.map((bird) => (
+          {BIRDS.map((bird, i) => (
             <g key={bird.y} transform={`translate(0 ${bird.y}) scale(${bird.scale})`}>
-              <g
-                className="ap-bird"
-                style={{
-                  "--from": `${-24 / bird.scale}px`,
-                  "--to": `${424 / bird.scale}px`,
-                  "--rest": `${bird.rest / bird.scale}px`,
-                  "--fly": bird.duration,
-                  "--fly-delay": bird.delay,
-                  "--flap": bird.flap,
-                }}
-              >
-                <path className="ap-bird__wings" d="M-8 0 Q-4 -4.2 0 0 Q4 -4.2 8 0" />
+              <g className="ap-shy" ref={(el) => { birdRefs.current[i] = el; }}>
+                <g
+                  className="ap-bird"
+                  style={{
+                    "--from": `${-24 / bird.scale}px`,
+                    "--to": `${424 / bird.scale}px`,
+                    "--rest": `${bird.rest / bird.scale}px`,
+                    "--fly": bird.duration,
+                    "--fly-delay": bird.delay,
+                    "--flap": bird.flap,
+                  }}
+                >
+                  <path className="ap-bird__wings" d="M-8 0 Q-4 -4.2 0 0 Q4 -4.2 8 0" />
+                </g>
               </g>
             </g>
           ))}

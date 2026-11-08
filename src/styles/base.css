@@ -183,7 +183,9 @@ main,
   text-decoration: none;
   cursor: pointer;
   transition: background-size var(--duration-slow) var(--ease-out),
-    border-color var(--duration-base) ease, box-shadow var(--duration-base) ease;
+    border-color var(--duration-base) ease, box-shadow var(--duration-base) ease,
+    translate var(--mag-time, 700ms) var(--mag-ease, var(--ease-spring));
+  translate: var(--mag-x, 0) var(--mag-y, 0); /* magnetic pull, see useMagnetic.js */
 }
 
 .button:hover {
@@ -223,7 +225,16 @@ main,
   text-decoration: none;
   color: var(--color-text);
   border-bottom: 1px solid var(--color-light);
-  transition: color var(--duration-base) ease, text-shadow var(--duration-base) ease;
+  transition: color var(--duration-base) ease, text-shadow var(--duration-base) ease,
+    translate var(--mag-time, 700ms) var(--mag-ease, var(--ease-spring));
+  translate: var(--mag-x, 0) var(--mag-y, 0);
+}
+
+/* While the pointer is over them they follow it closely; let go, they spring back */
+.button.is-magnetic,
+.link-arrow.is-magnetic {
+  --mag-time: 250ms;
+  --mag-ease: var(--ease-out);
 }
 
 .link-arrow:hover,

@@ -185,3 +185,77 @@ html.is-switching-theme .swallow {
   0%, 100% { transform: rotate(52deg); }
   50% { transform: rotate(-6deg); }
 }
+
+/* ---------- Play ---------- */
+/* A click leaves a ripple of light, like a drop on still water seen at a low angle */
+.swallow-ripples {
+  position: fixed;
+  inset: 0;
+  z-index: 2147482999; /* just under the swallow */
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.swallow-ripple {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.swallow-ripple::before,
+.swallow-ripple::after {
+  content: "";
+  position: absolute;
+  left: -42px;
+  top: -22px;
+  width: 84px;
+  height: 44px;
+  border: 1px solid var(--color-light);
+  border-radius: 50%;
+  box-shadow: 0 0 14px -3px var(--glow), inset 0 0 10px -4px var(--glow);
+  opacity: 0;
+  animation: swallow-ripple 1100ms var(--ease-out) forwards;
+}
+
+.swallow-ripple::after {
+  animation-delay: 160ms;
+}
+
+/* Perched on something clickable: an occasional small bob and tail flick about the beak */
+.swallow--side.is-pointer .swallow__bird {
+  animation: swallow-perch 2800ms ease-in-out 400ms infinite;
+}
+
+/* A click: a short dash forward along the beak, then back onto the pointer */
+.swallow.is-darting .swallow__bird {
+  animation: swallow-dart 420ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swallow-ripples {
+    display: none;
+  }
+
+  .swallow--side.is-pointer .swallow__bird,
+  .swallow.is-darting .swallow__bird {
+    animation: none;
+  }
+}
+
+@keyframes swallow-ripple {
+  0% { opacity: 1; transform: scale(0.12); }
+  45% { opacity: 0.75; }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes swallow-perch {
+  0%, 18%, 100% { translate: 0 0; rotate: 0deg; }
+  6% { translate: 0 -1.6px; rotate: -4deg; }
+  12% { translate: 0 0; rotate: 1.5deg; }
+}
+
+@keyframes swallow-dart {
+  0% { translate: 0 0; }
+  30% { translate: 8px -1px; }
+  100% { translate: 0 0; }
+}
