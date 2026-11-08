@@ -1,6 +1,7 @@
 import WorkspaceDemo from "./WorkspaceDemo";
 import CareerMapDemo from "./CareerMapDemo";
 import ImageAnalysisDemo from "./ImageAnalysisDemo";
+import RoomPlannerDemo from "./RoomPlannerDemo";
 import "./WorkMock.css";
 
 // Project visuals are small interactive demos drawn in code (no screenshots yet).
@@ -9,6 +10,7 @@ const visuals = {
   workspace: WorkspaceDemo,
   map: CareerMapDemo,
   analysis: ImageAnalysisDemo,
+  room: RoomPlannerDemo,
 };
 
 export default function ProjectVisual({ name }) {

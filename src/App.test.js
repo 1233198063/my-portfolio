@@ -10,7 +10,7 @@ test('renders the hero heading and primary landmarks', () => {
   expect(screen.getByRole('main')).toBeInTheDocument();
 });
 
-test('features the two priority projects before the additional project and archive', () => {
+test('features the two priority projects before the additional projects and archive', () => {
   render(<App />);
   const titles = screen
     .getAllByRole('heading', { level: 3 })
@@ -18,9 +18,29 @@ test('features the two priority projects before the additional project and archi
   const crm = titles.indexOf('Context-Aware AI CRM');
   const map = titles.indexOf('Interactive Career Path Map');
   const image = titles.indexOf('Retail Visual Analysis Platform');
+  const room = titles.indexOf('Room Atelier');
   expect(crm).toBeGreaterThanOrEqual(0);
   expect(map).toBeGreaterThan(crm);
   expect(image).toBeGreaterThan(map);
+  expect(room).toBeGreaterThan(image);
+});
+
+test('room planner demo checks the layout as pieces move and switches to preview', () => {
+  render(<App />);
+  const chair = screen.getByRole('button', { name: /^chair, 46 by 46 cm/i });
+  const demo = chair.closest('.demo');
+
+  // Down to the front wall, then left into the door's swing.
+  for (let i = 0; i < 9; i += 1) fireEvent.keyDown(chair, { key: 'ArrowDown' });
+  for (let i = 0; i < 21; i += 1) fireEvent.keyDown(chair, { key: 'ArrowLeft' });
+  expect(within(demo).getByRole('status')).toHaveTextContent('Chair blocks the door swing by 30 cm');
+
+  fireEvent.click(within(demo).getByRole('button', { name: /reset/i }));
+  expect(within(demo).getByRole('status')).toHaveTextContent(/no issues/i);
+
+  fireEvent.click(within(demo).getByRole('button', { name: 'Preview' }));
+  expect(within(demo).getByText('Bedroom Study')).toBeInTheDocument();
+  expect(within(demo).queryByRole('button', { name: /^chair/i })).not.toBeInTheDocument();
 });
 
 test('older projects are listed in the archive, not the showcase', () => {
