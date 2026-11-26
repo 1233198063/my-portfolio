@@ -1,0 +1,1 @@
+import{u as e,j as a}from"./index-CpTb_XzI.js";import{f as n}from"./measure-DOWkvVAl.js";/* empty css              */function u({result:r}){const{format:i}=e();if(!r)return null;const t=r.rows[0]?.value??null;return a.jsx("div",{className:"viz viz-metric",children:a.jsx("span",{className:"viz-big num",children:n(t,r.metric.unit,i)})})}export{u as default};

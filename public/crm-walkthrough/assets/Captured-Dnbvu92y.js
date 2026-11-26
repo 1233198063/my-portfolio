@@ -1,0 +1,1 @@
+import{u as n,j as e,a4 as s,k as o}from"./index-CpTb_XzI.js";function c({mark:t}){const{format:a}=n();return t?e.jsx(s,{content:`From ${t.source} · accepted by ${t.acceptedBy} · ${o(t.at,a)}`,children:e.jsx("span",{className:"captured",tabIndex:0,children:"auto-captured"})}):null}export{c as C};

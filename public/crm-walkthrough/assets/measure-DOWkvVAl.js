@@ -1,0 +1,1 @@
+import{av as s,a5 as t,x as a}from"./index-CpTb_XzI.js";function u(r,n,e,c=!1){if(r===null||Number.isNaN(r))return"no data";switch(n){case"currency":return a(r,e,c);case"percent":return t(r,e);case"minutes":return`${s(r,e,1)} min`;case"hours":return`${s(r,e,1)} h`;case"seconds":return`${s(r,e,1)} s`;case"score":return s(r,e,1);default:return s(r,e)}}export{u as f};
