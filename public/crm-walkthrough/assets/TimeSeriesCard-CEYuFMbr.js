@@ -1,0 +1,1 @@
+import{j as i}from"./index-D2if6Bpy.js";import{T as t}from"./charts-BuWh3kBK.js";/* empty css              */import"./measure-vvDTyrVz.js";function a({result:r}){return r?i.jsx("div",{className:"viz viz-fill",children:i.jsx(t,{result:r,fill:!0})}):null}export{a as default};
