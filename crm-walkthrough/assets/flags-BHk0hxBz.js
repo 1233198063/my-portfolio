@@ -1,0 +1,1 @@
+import{u as n,a as u,bb as r,bc as i,d as l,b8 as c,q as g}from"./index-D2if6Bpy.js";function f(){const{tenant:a,api:s}=n();return l({queryKey:g.flags(a),queryFn:s.flags.states,initialData:()=>c(a),staleTime:1/0}).data}function y(a){const{tenant:s}=n(),o=f(),e=u(),t=o[a];return{on:i(t,s,e),stage:t.stage,reason:r(t,s,e)??void 0}}export{f as a,y as u};

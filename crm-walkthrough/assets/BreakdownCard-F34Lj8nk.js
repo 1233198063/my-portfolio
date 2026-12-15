@@ -1,0 +1,1 @@
+import{j as t}from"./index-D2if6Bpy.js";import{B as a}from"./charts-BuWh3kBK.js";/* empty css              */import"./measure-vvDTyrVz.js";function s({card:r,result:i}){return i?t.jsx("div",{className:"viz viz-scroll",tabIndex:0,role:"group","aria-label":r.title,children:t.jsx(a,{result:i,limit:r.spec.limit})}):null}export{s as default};
