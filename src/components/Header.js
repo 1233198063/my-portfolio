@@ -6,7 +6,7 @@ import "./Header.css";
 
 const sectionIds = navItems.map((item) => item.id);
 
-// Sun for "switch to dawn", crescent for "switch to dusk". Hairline strokes to match the frame lines.
+// Sun for "switch to light", crescent for "switch to dark". Hairline strokes to match the rules.
 function ThemeIcon({ theme }) {
   return theme === "dark" ? (
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
@@ -20,10 +20,10 @@ function ThemeIcon({ theme }) {
   );
 }
 
-export default function Header() {
+export default function Header({ pageKey }) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef(null);
-  const active = useActiveSection(sectionIds);
+  const active = useActiveSection(sectionIds, pageKey);
   const [theme, toggleTheme] = useTheme();
   const nextLabel = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
 
@@ -45,8 +45,12 @@ export default function Header() {
       <div className="scroll-progress" aria-hidden="true" />
       <div className="container site-header__inner">
         <a className="site-header__brand" href="#top" onClick={() => setOpen(false)}>
-          <span className="site-header__mark" aria-hidden="true" />
-          {profile.name}
+          {/* A seal, as stamped beside a signature in calligraphy */}
+          <span className="site-header__seal" aria-hidden="true">YL</span>
+          <span>
+            {profile.name}
+            <span className="site-header__role"> — {profile.role}</span>
+          </span>
         </a>
 
         <nav aria-label="Primary">

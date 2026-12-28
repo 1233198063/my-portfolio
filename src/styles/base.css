@@ -7,7 +7,6 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  background: var(--color-bg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -16,25 +15,29 @@ html {
   }
 }
 
-/* No background on body: it would paint over the fixed atmosphere layers at z-index -1.
-   <html> carries the page color instead. */
 body {
   margin: 0;
+  background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--text-base);
-  line-height: 1.7;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv11";
 }
 
 h1,
 h2,
 h3,
+h4,
 p,
 ul,
 ol,
-figure {
+dl,
+dd,
+figure,
+blockquote {
   margin: 0;
 }
 
@@ -63,10 +66,22 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  font-optical-sizing: auto;
+  line-height: 1;
+  letter-spacing: -0.035em;
   text-wrap: balance;
+}
+
+/* Emphasis inside a grotesque headline switches to a serif italic: the studio's signature */
+h1 em,
+h2 em,
+h3 em,
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 p {
@@ -74,12 +89,12 @@ p {
 }
 
 ::selection {
-  background: var(--color-light-wash);
-  color: var(--color-text);
+  background: var(--color-light);
+  color: var(--color-on-light);
 }
 
 :focus-visible {
-  outline: 1.5px solid var(--color-light);
+  outline: 2px solid var(--color-light);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
@@ -90,80 +105,86 @@ p {
   margin-inline: auto;
 }
 
-/* Content sits above the fixed atmosphere layers (see Atmosphere.css) */
-main,
-.site-footer {
-  position: relative;
-}
-
 .section {
   position: relative;
   padding-block: var(--section-pad, var(--space-section));
   scroll-margin-top: var(--header-height);
 }
 
-/* Passing through shade, like walking under a bridge: a cool wash that fades in and out */
-.section--shade {
-  background: linear-gradient(
-    180deg,
-    transparent,
-    var(--color-deep-wash) 18%,
-    var(--color-deep-wash) 82%,
-    transparent
-  );
+/* Dot-grid paper, as in a bullet journal. Used for sections that are "notes", not "print" */
+.paper-dots {
+  background-image: radial-gradient(var(--color-line-strong) 0.75px, transparent 0.9px);
+  background-size: 22px 22px;
+  background-position: -11px -11px;
 }
 
 /* Small tracked-out label used across sections */
 .eyebrow {
-  font-family: var(--font-body);
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-text-soft);
+  color: var(--color-text-faint);
 }
 
-.eyebrow b {
-  font-weight: 600;
-  color: var(--color-light-ink);
-}
-
+/* Section opener, magazine style: a folio number, a rule, then the title */
 .section-head {
   display: grid;
+  gap: var(--space-5);
+  margin-bottom: clamp(3rem, 6vw, 5.5rem);
+}
+
+.section-head__rule {
+  display: flex;
+  align-items: baseline;
   gap: var(--space-4);
-  margin-bottom: clamp(3rem, 7vw, 6rem);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-text);
+}
+
+.section-head__rule .eyebrow:last-child {
+  margin-left: auto;
 }
 
 .section-head h2 {
   font-size: var(--text-2xl);
-  font-weight: 300;
-  max-width: 18ch;
+  max-width: 16ch;
 }
 
-/* A thin ring of light before each section label; it draws itself as the section arrives */
-@property --ring {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 100%;
+.section-head h2 em {
+  color: var(--color-light-ink);
 }
 
-.section-head .eyebrow,
-.eyebrow--mark {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
+/* Highlighter stroke behind a word, slightly crooked, as in a notebook */
+.mark {
+  background: linear-gradient(100deg, transparent 0.15em, var(--color-mark) 0.2em, var(--color-mark) calc(100% - 0.2em), transparent calc(100% - 0.1em)) no-repeat 0 72% / 100% 0.42em;
 }
 
-.section-head .eyebrow::before,
-.eyebrow--mark::before {
-  content: "";
-  flex: none;
-  width: 0.9rem;
-  height: 0.9rem;
-  border-radius: 50%;
-  background: conic-gradient(var(--color-light) var(--ring), transparent 0);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+.section-head__lede {
+  max-width: 48ch;
+  font-size: var(--text-lg);
+  color: var(--color-text-soft);
+}
+
+@media (min-width: 900px) {
+  .section-head {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: var(--space-7);
+  }
+
+  .section-head__rule {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Handwritten note: used sparingly, for annotations only */
+.hand {
+  font-family: var(--font-hand);
+  font-size: 1.35rem;
+  line-height: 1.1;
+  color: var(--color-light-ink);
 }
 
 /* Buttons & links */
@@ -171,30 +192,28 @@ main,
   display: inline-flex;
   align-items: center;
   gap: var(--space-3);
-  padding: 0.9rem 1.6rem;
-  border: 1px solid var(--color-line-strong);
-  border-radius: var(--radius-sm);
-  /* Light sweeps in from the left on hover */
-  background: linear-gradient(90deg, var(--color-light-wash), transparent) no-repeat;
-  background-size: 0% 100%;
+  min-height: 2.875rem;
+  padding: 0.7rem 1.35rem;
+  border: 1px solid var(--color-text);
+  border-radius: 999px;
+  background: transparent;
   font-size: var(--text-sm);
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: background-size var(--duration-slow) var(--ease-out),
-    border-color var(--duration-base) ease, box-shadow var(--duration-base) ease,
-    translate var(--mag-time, 700ms) var(--mag-ease, var(--ease-spring));
-  translate: var(--mag-x, 0) var(--mag-y, 0); /* magnetic pull, see useMagnetic.js */
+  transition: background-color var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-out), transform var(--duration-fast) var(--ease-out);
 }
 
 .button:hover {
-  background-size: 100% 100%;
-  border-color: var(--color-light);
-  box-shadow: 0 0 28px -8px var(--glow);
+  background: var(--color-text);
+  color: var(--color-bg);
 }
 
-/* The brightest thing in view is the thing to do next */
+.button:active {
+  transform: scale(0.98);
+}
+
 .button--solid {
   border-color: var(--color-light);
   background: var(--color-light);
@@ -202,11 +221,13 @@ main,
 }
 
 .button--solid:hover {
-  background: var(--color-light);
-  box-shadow: 0 0 0 1px var(--color-light), 0 0 36px -4px var(--glow);
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-bg);
 }
 
 .button__arrow {
+  display: inline-block;
   transition: transform var(--duration-base) var(--ease-out);
 }
 
@@ -216,41 +237,121 @@ main,
   transform: translateX(4px);
 }
 
+/* Underline that draws in from the left: tells you this is a link before you click */
+.link,
+.link-arrow {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0% 1px;
+  transition: background-size var(--duration-base) var(--ease-out), color var(--duration-fast) ease;
+}
+
+.link {
+  background-image: linear-gradient(var(--color-line-strong), var(--color-line-strong)),
+    linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px, 0% 1px;
+  background-position: 0 100%, 0 100%;
+}
+
+.link:hover,
+.link:focus-visible {
+  background-size: 100% 1px, 100% 1px;
+}
+
 .link-arrow {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding-bottom: 2px;
-  font-weight: 600;
-  text-decoration: none;
+  padding-bottom: 3px;
+  font-weight: 500;
   color: var(--color-text);
-  border-bottom: 1px solid var(--color-light);
-  transition: color var(--duration-base) ease, text-shadow var(--duration-base) ease,
-    translate var(--mag-time, 700ms) var(--mag-ease, var(--ease-spring));
-  translate: var(--mag-x, 0) var(--mag-y, 0);
-}
-
-/* While the pointer is over them they follow it closely; let go, they spring back */
-.button.is-magnetic,
-.link-arrow.is-magnetic {
-  --mag-time: 250ms;
-  --mag-ease: var(--ease-out);
+  background-size: 100% 1px;
+  background-image: linear-gradient(var(--color-light), var(--color-light));
 }
 
 .link-arrow:hover,
 .link-arrow:focus-visible {
   color: var(--color-light-ink);
-  text-shadow: 0 0 18px var(--glow);
 }
 
 .tag {
   display: inline-block;
-  padding: 0.15rem 0.55rem;
+  padding: 0.2rem 0.6rem;
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   font-family: var(--font-mono);
   font-size: 0.7rem;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
+  color: var(--color-text-soft);
+}
+
+/* Plate: the tinted backdrop a product visual sits on, like a magazine photo spread */
+.plate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  border-radius: var(--radius-lg);
+  background-color: var(--plate, var(--plate-studio));
+}
+
+.plate--ai-crm { --plate: var(--plate-crm); }
+.plate--career-map { --plate: var(--plate-map); }
+.plate--image-analysis { --plate: var(--plate-analysis); }
+.plate--room-atelier { --plate: var(--plate-room); }
+
+.plate__inner {
+  width: min(100%, 44rem);
+}
+
+.plate img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Washi tape: a strip of translucent paper holding the plate down, from the journal */
+.tape {
+  position: absolute;
+  z-index: 2;
+  width: 6.5rem;
+  height: 1.6rem;
+  background: repeating-linear-gradient(
+      90deg,
+      transparent 0 6px,
+      rgba(255, 255, 255, 0.18) 6px 7px
+    ),
+    color-mix(in srgb, var(--color-mark) 75%, transparent);
+  mix-blend-mode: multiply;
+  opacity: 0.85;
+  pointer-events: none;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 3px calc(100% - 3px), transparent);
+  mask: linear-gradient(90deg, transparent, #000 3px calc(100% - 3px), transparent);
+}
+
+:root[data-theme="dark"] .tape {
+  mix-blend-mode: normal;
+  opacity: 0.9;
+}
+
+.tape--tl { top: 0.9rem; left: -1.2rem; rotate: -32deg; }
+.tape--tr { top: 0.9rem; right: -1.2rem; rotate: 32deg; }
+.tape--top { top: -0.55rem; left: 50%; translate: -50% 0; rotate: -2deg; }
+
+/* Figure caption: "Fig. 01 —" in mono, the description in the body face */
+.caption {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  color: var(--color-text-faint);
+}
+
+.caption b {
+  flex: none;
+  font-family: var(--font-mono);
+  font-weight: 500;
   color: var(--color-text-soft);
 }
 
@@ -270,30 +371,29 @@ main,
   top: var(--space-4);
 }
 
-/* Scroll reveal: a focus pull, as if a lens were finding the subject.
-   The hidden state only exists when motion is welcome. */
+/* Route change: the new page settles in, so it reads as a new page rather than a jump */
 @media (prefers-reduced-motion: no-preference) {
+  .page {
+    animation: page-in 520ms var(--ease-out) both;
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  /* Scroll reveal: a short rise. The hidden state only exists when motion is welcome */
   .reveal:not(.is-visible) {
     opacity: 0;
-    transform: translateY(16px);
-    filter: blur(6px);
+    transform: translateY(18px);
   }
 
   .reveal {
     transition: opacity var(--duration-slow) var(--ease-out),
-      transform var(--duration-slow) var(--ease-out),
-      filter var(--duration-slow) var(--ease-out);
+      transform var(--duration-slow) var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
-  }
-
-  .section-head.reveal:not(.is-visible) .eyebrow::before,
-  .reveal:not(.is-visible) .eyebrow--mark::before {
-    --ring: 0%;
-  }
-
-  .section-head .eyebrow::before,
-  .eyebrow--mark::before {
-    transition: --ring 1600ms var(--ease-out) 250ms;
   }
 }
 
@@ -306,7 +406,7 @@ main,
   white-space: nowrap;
 }
 
-/* Theme switch: the new light opens out of the toggle like a round window (see useTheme.js) */
+/* Theme switch: the new theme opens out of the toggle (see useTheme.js) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;

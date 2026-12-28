@@ -1,112 +1,61 @@
-.archive__title {
-  margin: var(--space-3) 0 var(--space-6);
-  font-size: var(--text-xl);
-  font-weight: 400;
+.archive__inner {
+  display: grid;
+  gap: var(--space-5);
 }
 
-.archive__list {
-  border-top: 1px solid var(--color-line-strong);
+@media (min-width: 1000px) {
+  .archive__inner {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--space-5);
+  }
+
+  .archive__inner > :first-child { grid-column: 1 / span 4; }
+  .archive__list { grid-column: 5 / -1; }
+}
+
+.archive__title {
+  margin-top: var(--space-3);
+  font-size: var(--text-xl);
 }
 
 .archive__list li {
+  border-top: 1px solid var(--color-line);
+}
+
+.archive__list li:last-child {
   border-bottom: 1px solid var(--color-line);
 }
 
 .archive__list a {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: var(--space-1) var(--space-4);
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-5);
   align-items: baseline;
-  /* Inset the row so its light can reach past the text edge while the text stays on the grid */
-  margin-inline: calc(var(--space-3) * -1);
-  padding: var(--space-4) var(--space-3);
+  padding-block: var(--space-4);
   text-decoration: none;
-  /* Light sweeps across the row from the left */
-  background: linear-gradient(90deg, var(--color-light-wash), transparent 85%) no-repeat;
-  background-size: 0% 100%;
-  transition: background-size var(--duration-slow) var(--ease-out);
+  transition: padding var(--duration-base) var(--ease-out), color var(--duration-fast) ease;
 }
 
+/* The row nudges right on hover, like a page edge under a thumb */
 .archive__list a:hover,
 .archive__list a:focus-visible {
-  background-size: 100% 100%;
-}
-
-.archive__list a:hover .button__arrow,
-.archive__list a:focus-visible .button__arrow {
-  transform: translate(3px, -3px);
-}
-
-/* Title and tech stack slide right together on hover. transform, not padding, so nothing reflows. */
-.archive__name,
-.archive__tech {
-  transition: transform var(--duration-base) var(--ease-out), color var(--duration-base) ease;
-}
-
-.archive__tech {
-  transition-delay: 40ms; /* trails the title slightly */
-}
-
-.archive__list a:hover .archive__name,
-.archive__list a:focus-visible .archive__name,
-.archive__list a:hover .archive__tech,
-.archive__list a:focus-visible .archive__tech {
-  transform: translateX(var(--space-3));
-}
-
-.archive__list a:hover .archive__name,
-.archive__list a:focus-visible .archive__name {
+  padding-left: var(--space-3);
   color: var(--color-light-ink);
 }
 
 .archive__name {
   font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 500;
-  line-height: 1.25;
+  font-size: var(--text-lg);
 }
 
 .archive__tech {
-  grid-row: 2;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--color-text-faint);
 }
 
-.archive__list .button__arrow {
-  grid-row: 1 / span 2;
-  grid-column: 2;
-  align-self: center;
-  color: var(--color-light-ink);
-}
-
-@media (min-width: 768px) {
-  .archive__list a {
-    grid-template-columns: 1fr 14rem auto;
-  }
-
+@media (max-width: 560px) {
   .archive__tech {
-    grid-row: auto;
-  }
-
-  .archive__list .button__arrow {
-    grid-row: auto;
-    grid-column: auto;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .archive__list a,
-  .archive__list .button__arrow,
-  .archive__name,
-  .archive__tech {
-    transition: none;
-  }
-
-  .archive__list a:hover .archive__name,
-  .archive__list a:focus-visible .archive__name,
-  .archive__list a:hover .archive__tech,
-  .archive__list a:focus-visible .archive__tech {
-    transform: none;
+    display: none;
   }
 }

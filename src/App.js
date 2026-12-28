@@ -1,34 +1,62 @@
-import Atmosphere from "./components/Atmosphere";
+import { useEffect, useRef } from "react";
+import { featuredProjects, profile } from "./data/content";
+import useHashRoute from "./hooks/useHashRoute";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Work from "./components/Work";
 import Experience from "./components/Experience";
+import Studio from "./components/Studio";
 import About from "./components/About";
-import Credentials from "./components/Credentials";
 import Archive from "./components/Archive";
 import Contact from "./components/Contact";
-import SwallowCursor from "./components/SwallowCursor";
-import useMagnetic from "./hooks/useMagnetic";
+import CaseStudy from "./components/CaseStudy";
+
+const HOME_TITLE = `${profile.name} — ${profile.role}`;
+
+function Home() {
+  return (
+    <>
+      <Hero />
+      <Work />
+      <Experience />
+      <Studio />
+      <About />
+      <Archive />
+    </>
+  );
+}
+
+const skipToMain = (event) => {
+  event.preventDefault();
+  document.getElementById("main")?.focus();
+};
 
 function App() {
-  useMagnetic();
+  const route = useHashRoute();
+  const project = route.page === "case" ? featuredProjects.find((p) => p.id === route.id) : null;
+  const pageKey = project ? project.id : "home";
+  const first = useRef(true);
+
+  // A new page starts at its top; a section link (#work) lands on its section once home has rendered.
+  useEffect(() => {
+    document.title = project ? `${project.title} — Case study · ${profile.name}` : HOME_TITLE;
+    const isFirst = first.current;
+    first.current = false;
+    const target = !project && window.location.hash.length > 1 && document.getElementById(window.location.hash.slice(1));
+    // On first load the browser looked for the anchor before React rendered it
+    if (target) target.scrollIntoView?.({ behavior: "instant", block: "start" });
+    else if (!isFirst) window.scrollTo({ top: 0, behavior: "instant" });
+  }, [pageKey, project]);
 
   return (
     <>
-      <Atmosphere />
-      <a className="skip-link" href="#main">Skip to content</a>
-      <Header />
-      <main id="main">
-        <Hero />
-        <Work />
-        <Experience />
-        <About />
-        <Credentials />
-        <Archive />
+      {/* Focuses <main> without touching the hash, which would leave a case-study page */}
+      <a className="skip-link" href="#main" onClick={skipToMain}>Skip to content</a>
+      <Header pageKey={pageKey} />
+      <main id="main" key={pageKey} className="page" tabIndex={-1}>
+        {project ? <CaseStudy project={project} /> : <Home />}
       </main>
       <Contact />
-      {/* view="side" is the swallow in profile; view="top" is the earlier view from above */}
-      <SwallowCursor view="side" />
     </>
   );
 }

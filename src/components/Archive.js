@@ -11,21 +11,21 @@ export default function Archive() {
       style={{ "--section-pad": "var(--space-8)" }}
       aria-labelledby="archive-title"
     >
-      <div className="container">
+      <div className="container archive__inner">
         <Reveal>
-          <p className="eyebrow eyebrow--mark">Archive</p>
+          <p className="eyebrow">Archive</p>
           <h2 id="archive-title" className="archive__title">Earlier experiments</h2>
-          <ul className="archive__list">
-            {archive.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} target="_blank" rel="noopener noreferrer">
-                  <span className="archive__name">{item.title}</span>
-                  <span className="archive__tech">{item.tech}</span>
-                  <span className="button__arrow" aria-hidden="true">↗</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+        </Reveal>
+        <Reveal as="ul" className="archive__list" delay={80}>
+          {archive.map((item) => (
+            <li key={item.href}>
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
+                <span className="archive__name">{item.title}</span>
+                <span className="archive__tech">{item.tech}</span>
+                <span className="button__arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          ))}
         </Reveal>
       </div>
     </section>

@@ -1,26 +1,56 @@
-// All homepage copy lives here so it can be edited without touching components.
+// All site copy lives here so it can be edited without touching components.
 // Facts (roles, dates, metrics, publication) come from the resume. Metrics the
 // resume marks as approximate are labelled "approx." on the page.
 //
-// Project entries with `href: null` render as "Case study in progress"
-// instead of a dead link. Set `href` once a case study or demo is live.
+// Each featured project is also a case study at #/work/<id>, told as
+// Problem → Design → Engineering → Impact. The case-study prose is a first draft
+// written from the resume facts: edit it in your own voice before publishing.
+//
+// Images: put files in public/ and reference them without a leading slash, e.g.
+// cover: { src: "work/ai-crm-cover.jpg", alt: "…" }. Until a project has a cover,
+// its live demo (drawn in code, sample data) stands in as the product visual.
 
-// Springer paper this platform's OCR pipeline contributed to (also shown under Education & research).
+// Springer paper this platform's OCR pipeline contributed to (also shown under About).
 const PAPER_DOI = "10.1007/978-981-92-1546-1_29";
 
 export const profile = {
   name: "Yuexin Li",
-  role: "Full-Stack Engineer / Design Engineer",
+  role: "Design Engineer",
+  discipline: "Full-stack · AI product UI",
+  location: "San Jose, CA",
   email: "yuexinli1203@gmail.com",
   github: "https://github.com/1233198063",
   linkedin: "https://www.linkedin.com/in/yuexin-li-317401251/",
-  focus: "Full-stack AI features and product UI",
-  stack: "React · TypeScript · Node.js · Python",
+};
+
+// The hero states a point of view, not a job title.
+export const manifesto = {
+  lede:
+    "I design and build AI-assisted products in code, so type, spacing, motion and system state are worked out in the prototype instead of lost in handoff.",
+  principles: [
+    {
+      title: "Clarity first",
+      body: "Complex systems earn trust when the interface explains itself. Every AI answer should show where it came from.",
+    },
+    {
+      title: "Motion with meaning",
+      body: "Animation should explain a change of state, then get out of the way.",
+    },
+    {
+      title: "Accessible by default",
+      body: "Keyboard, screen reader and reduced-motion support are part of done, not a later ticket.",
+    },
+    {
+      title: "Made by hand",
+      body: "Journaling, painting, photography and calligraphy keep my eye on rhythm, spacing and light.",
+    },
+  ],
 };
 
 export const navItems = [
   { id: "work", label: "Work" },
   { id: "experience", label: "Experience" },
+  { id: "studio", label: "Studio" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
@@ -32,21 +62,65 @@ export const featuredProjects = [
     title: "Context-Aware AI CRM",
     org: "Blackwave Services",
     period: "Feb. 2026 – Present",
+    role: "Software Engineer · owned the React/TypeScript frontend and full-stack AI features",
+    stack: "React, TypeScript, TanStack Query, Node.js, SSE, PostgreSQL, Playwright",
+    tagline: "An assistant that knows which page you are on.",
     summary:
       "A multi-tenant CRM used by 6 client organizations, where an AI assistant reads the page you are on and your browsing history, then answers with cards, dashboards or actions to approve.",
     stats: [
       { value: "4 days", label: "to onboard a new client, down from 3 weeks" },
       { value: "240 ms", label: "p75 filter-to-render, down from 620 ms" },
     ],
-    highlights: [
-      "Drag-and-resize dashboard builder that grew the assistant’s card configurations from 12 to 100+ with no initial-bundle growth",
-      "Schema-driven UI that renders each client’s fields and page layouts from versioned config on one shared codebase",
-      "Resumable SSE stream for the assistant: 200 forced disconnects, no lost or duplicated output",
-      "Chat-to-query over CRM data, with LLM-written SQL hardened by AST allowlisting, tenant/role scoping and read-only execution",
-    ],
-    tags: ["React", "TypeScript", "TanStack Query", "Node.js", "SSE", "PostgreSQL"],
     href: "https://1233198063.github.io/my-portfolio/crm-walkthrough/",
     linkLabel: "Interactive walkthrough · sample data",
+    problem: {
+      lead: "Six client organizations, one codebase, and an assistant that has to answer about the exact record in front of you.",
+      points: [
+        "Reports were static, so a new question meant a request to a data engineer that took hours.",
+        "Each client had its own fields and page layouts, and onboarding a new one took 3 weeks.",
+        "Letting an LLM write SQL against shared, multi-tenant data is a prompt-injection risk by default.",
+      ],
+    },
+    design: {
+      lead: "The assistant answers in the product’s own vocabulary — cards, dashboards and actions — and a person stays in the loop for anything it proposes to do.",
+      points: [
+        { title: "Answers as cards", body: "A question becomes a typed card or a dashboard the user can keep, drag and resize, instead of a wall of chat text." },
+        { title: "Approve before it acts", body: "Actions the assistant proposes wait for approval; the user can approve, regenerate or cancel." },
+        { title: "Context without asking", body: "The assistant already knows the current page and recent history, so “this account” means the one on screen." },
+      ],
+    },
+    engineering: {
+      lead: "Most of the work was making the AI path fast, resumable and safe, and making one UI serve six different clients.",
+      architecture: {
+        caption: "Request path for one assistant question. Select a step to see what it does.",
+        stages: [
+          { label: "Browser", nodes: [{ title: "Page + history context", detail: "Every question is sent with the page the user is on and their recent browsing history, so references like “this deal” resolve without a follow-up." }] },
+          { label: "Node.js API", nodes: [{ title: "Assistant API", detail: "I co-designed the API so page and browsing-history context travel with each request." }] },
+          { label: "LLM", nodes: [{ title: "Typed query spec", detail: "The model extracts metrics, filters and date ranges into a typed spec instead of free text, which is what lets the answer render as a card." }] },
+          { label: "Guardrails", nodes: [{ title: "AST allowlist + scoping", detail: "For open-ended questions the LLM may write SQL. It is checked against an AST allowlist, then scoped to the tenant and the user’s role." }] },
+          { label: "PostgreSQL", nodes: [{ title: "Read-only execution", detail: "Generated queries run read-only, so even an allowed query cannot change data." }] },
+          { label: "Browser", nodes: [{ title: "Resumable SSE → cards", detail: "Output streams over a resumable SSE connection into 8 lazy-loaded typed card renderers. 200 forced disconnects caused no lost or duplicated output." }] },
+        ],
+      },
+      decisions: [
+        { title: "Schema-driven UI instead of per-client forks", context: "Each client’s fields and page layouts render from versioned config on one shared codebase.", result: "New-client onboarding went from 3 weeks to 4 days." },
+        { title: "Selector-level subscriptions on scoped query caches", context: "Scoped TanStack Query caches with selector-level subscriptions mean a filter change re-renders only the cards it affects.", result: "p75 filter-to-render fell from 620 to 240 ms on a 12-card benchmark." },
+        { title: "Lazy, typed card renderers", context: "Card types load on demand through 8 typed renderers rather than shipping in the main bundle.", result: "Card configurations grew from 12 to 100+ with no initial-bundle growth." },
+        { title: "An eval gate for AI-written changes", context: "Changes from AI coding agents pass a 120-case Playwright eval of the assistant’s authorization and tool use before they ship.", result: "My median spec-to-production time halved." },
+      ],
+    },
+    impact: {
+      stats: [
+        { value: "6", label: "client organizations on one shared codebase" },
+        { value: "4 days", label: "to onboard a new client, down from 3 weeks" },
+        { value: "240 ms", label: "p75 filter-to-render, down from 620 ms" },
+        { value: "100+", label: "card configurations, up from 12" },
+      ],
+      outcomes: [
+        "Data questions that used to be hours-long requests to a data engineer now take under 5 minutes in chat.",
+        "200 forced disconnects caused no lost or duplicated assistant output.",
+      ],
+    },
   },
   {
     id: "career-map",
@@ -54,16 +128,52 @@ export const featuredProjects = [
     title: "Interactive Career Path Map",
     org: "Talentix Solutions Inc.",
     period: "Nov. 2025 – Jan. 2026",
+    role: "Applied AI Front-End Engineer Intern",
+    stack: "React, Next.js, TypeScript, Tailwind CSS, REST APIs",
+    tagline: "A map for a career, not a list of job titles.",
     summary:
       "Built for an AI-powered clinician career platform: an interactive map that helps people explore career paths, spot skill gaps and get personalized next steps.",
     stats: [],
-    highlights: [
-      "Animated navigation with history-based state recovery",
-      "Expandable role workflows across desktop and mobile",
-      "Turned product requirements and Figma designs into shipped React experiences, plus an 8-step authentication and onboarding flow",
-    ],
-    tags: ["React", "Next.js", "TypeScript", "Tailwind CSS", "REST APIs"],
     href: null,
+    problem: {
+      lead: "Career options are a web of connected roles, and a flat list hides how one role leads to the next.",
+      points: [
+        "People needed to see where they are, where a path goes, and which skills stand between them and a role.",
+        "The experience had to work as well on a phone as on a desktop.",
+      ],
+    },
+    design: {
+      lead: "A map metaphor: roles are stops on a route, and moving along it shows what changes.",
+      points: [
+        { title: "Animated navigation", body: "The route draws itself to the stop you choose, so the change of position is visible, not just a new panel." },
+        { title: "A way back", body: "History-based state recovery means going back returns you to where you were." },
+        { title: "Detail on demand", body: "Role workflows expand in place, on desktop and mobile alike." },
+      ],
+    },
+    engineering: {
+      lead: "I turned product requirements and Figma designs into shipped React experiences, including the map and the sign-up flow.",
+      architecture: {
+        caption: "How a step on the map is handled. Select a step to see what it does.",
+        stages: [
+          { label: "Design", nodes: [{ title: "Figma + requirements", detail: "Product requirements and Figma designs were translated directly into interactive React components." }] },
+          { label: "UI", nodes: [{ title: "Map + role workflows", detail: "React, Next.js and Tailwind CSS: animated navigation between stops and expandable role workflows across breakpoints." }] },
+          { label: "State", nodes: [{ title: "History stack", detail: "Each move is kept in a history, so Back restores the previous stop and its state." }] },
+          { label: "Data", nodes: [{ title: "REST APIs", detail: "Roles, paths and next-step guidance come from the platform’s REST APIs." }] },
+        ],
+      },
+      decisions: [
+        { title: "History-based state recovery", context: "Exploration is non-linear, so navigation keeps a history rather than a single current position.", result: "Back lands on the previous stop, which the demo reproduces." },
+        { title: "An 8-step onboarding flow, end to end", context: "Email/password authentication, real-time validation, password recovery and edge-case handling across responsive layouts.", result: "One consistent flow from sign-up to a first personalized path." },
+        { title: "AI-assisted, human-reviewed", context: "Used Claude with MCP-connected workflows for prototyping, refactoring, debugging and edge-case analysis.", result: "Generated code was reviewed before production integration." },
+      ],
+    },
+    impact: {
+      stats: [],
+      outcomes: [
+        "Shipped the interactive Career Path Map with animated navigation, state recovery and expandable role workflows.",
+        "Shipped the 8-step authentication and onboarding flow across desktop and mobile.",
+      ],
+    },
   },
   {
     id: "image-analysis",
@@ -71,20 +181,60 @@ export const featuredProjects = [
     title: "Retail Visual Analysis Platform",
     org: "SiriusMindShare",
     period: "Feb. 2025 – Feb. 2026",
+    role: "Data Scientist Intern → Software Engineering Intern",
+    stack: "React, TypeScript, FastAPI, MySQL, AWS S3 / SQS, Python, OpenCV",
+    tagline: "From a research paper to a tool retailers use.",
     summary:
       "Productized from my M.S. visual-attention research: a platform that turns store photos and walkthrough videos into shelf and signage recommendations.",
     stats: [
       { value: "18", label: "retailers adopted the platform" },
       { value: "~70%", label: "less manual analysis for their teams (approx.)" },
     ],
-    highlights: [
-      "Review workspace that layers OCR boxes, product regions and predicted-attention heatmaps over store photos and video keyframes",
-      "Every recommendation linked to the image region behind it, with before/after and cross-store comparisons of versioned analyses",
-      "Resumable S3 uploads, an SQS buffer and a per-asset state machine with per-stage retries, so one bad video never fails the batch",
-    ],
-    tags: ["React", "TypeScript", "FastAPI", "MySQL", "AWS S3 / SQS", "OpenCV"],
     href: `https://doi.org/${PAPER_DOI}`,
     linkLabel: "Read the related paper",
+    problem: {
+      lead: "Retail teams judged shelves and signage by walking the store and looking. It was slow, and hard to compare.",
+      points: [
+        "Store photos and walkthrough videos arrive in large, spiky batches.",
+        "A recommendation is only useful if the team can see the evidence behind it.",
+        "One corrupt video should not cost a whole batch of finished work.",
+      ],
+    },
+    design: {
+      lead: "A review workspace where every recommendation points back at the image region that produced it.",
+      points: [
+        { title: "Layered evidence", body: "OCR boxes, product regions and predicted-attention heatmaps layer over store photos and video keyframes on a timeline." },
+        { title: "Before / after", body: "Synchronized before/after and cross-store comparisons of versioned analyses, so a team can verify each display change." },
+        { title: "Start before it finishes", body: "Live per-asset status lets reviewers open finished assets while the rest keep processing." },
+      ],
+    },
+    engineering: {
+      lead: "A pipeline built to absorb spikes and to fail one asset at a time.",
+      architecture: {
+        caption: "Path of one uploaded asset. Select a step to see what it does.",
+        stages: [
+          { label: "Browser", nodes: [{ title: "Resumable direct upload", detail: "Files upload directly to S3 and resume after an interruption." }] },
+          { label: "AWS SQS", nodes: [{ title: "Upload buffer", detail: "An SQS queue absorbs upload spikes before frame extraction, OCR and visual analysis." }] },
+          { label: "Python / OpenCV", nodes: [{ title: "Frames → OCR → attention", detail: "Drops blurry and duplicate frames, reads signage text, and scores visibility and clutter from attention maps." }] },
+          { label: "FastAPI / MySQL", nodes: [{ title: "Per-asset state machine", detail: "Each asset has its own state with partial results and per-stage retries, so one bad video doesn’t fail the batch and finished work isn’t rerun." }] },
+          { label: "Browser", nodes: [{ title: "SSE → review workspace", detail: "Progress streams to the UI over SSE; virtualization and on-demand loading keep large batches responsive." }] },
+        ],
+      },
+      decisions: [
+        { title: "A queue between upload and processing", context: "Uploads arrive in bursts; processing is slow and steady. SQS decouples the two.", result: "Upload spikes are absorbed before they reach the processing stages." },
+        { title: "State per asset, not per batch", context: "A FastAPI/MySQL state machine tracks each asset through each stage, with partial results and per-stage retries.", result: "One bad video doesn’t fail the batch, and finished work isn’t rerun." },
+        { title: "Evidence-linked recommendations", context: "Every recommendation is linked to the image region behind it.", result: "Teams can verify each display change instead of taking it on trust." },
+      ],
+    },
+    impact: {
+      stats: [
+        { value: "18", label: "retailers adopted the platform" },
+        { value: "~70%", label: "less manual analysis for their teams (approx.)" },
+      ],
+      outcomes: [
+        "Co-authored an ICMLSC 2026 paper on the method, published by Springer Nature.",
+      ],
+    },
   },
   {
     id: "room-atelier",
@@ -92,22 +242,66 @@ export const featuredProjects = [
     title: "Room Atelier",
     org: "Personal project",
     period: "Oct. 2026 – Present",
+    role: "Solo · design and engineering",
+    stack: "React, TypeScript, Three.js, React Three Fiber, Zustand, Claude API, Vitest",
+    tagline: "A small CAD tool that turns into a warm room.",
     summary:
       "A browser-based 3D room planner. In Edit mode it works like a small CAD tool, with real dimensions, snapping and live clearances; in Preview the panels fall away and the light turns warm.",
     stats: [
       { value: "39", label: "furniture types built from code, correct at any size" },
       { value: "636", label: "unit tests on geometry, parsing and layout rules" },
     ],
-    highlights: [
-      "Floor-plan import where Claude reads rooms, printed sizes, doors and windows, then snaps each room onto the wall faces found in the image; a local wall reader takes over without an API key",
-      "Rule-based layout check that flags overlaps, blocked door swings and doors with no room to open, each with measured numbers, using a separating axis test and 2D ray casts",
-      "One Zustand store as the single source of truth: dragging in 3D, typing a coordinate and the SVG plan go through the same action, with undo/redo and cross-tab-safe autosave",
-      "Multi-room buildings with levels, roofs and custom joins, a full Chinese/English UI, and mm/cm/m/ft-in units that parse input like 5'6\", 1.2m or 120+35",
-    ],
-    tags: ["React", "TypeScript", "Three.js", "React Three Fiber", "Zustand", "Claude API", "Vitest"],
     href: "https://1233198063.github.io/room-atelier/",
     linkLabel: "Open the live editor",
     sourceHref: "https://github.com/1233198063/room-atelier",
+    problem: {
+      lead: "Room planners tend to be either precise and cold, or pretty and vague. I wanted one that is honest about centimetres and still feels like a home.",
+      points: [
+        "Furniture has to be the right size, and the plan has to say when something doesn’t fit.",
+        "Drawing a room from scratch is tedious when a floor-plan image already exists.",
+      ],
+    },
+    design: {
+      lead: "Two modes over the same data: Edit is a precise tool, Preview is a lit room.",
+      points: [
+        { title: "Edit: a small CAD tool", body: "Real dimensions, grid and wall snapping, dimension lines and live clearances." },
+        { title: "Preview: the panels fall away", body: "The same boxes become a lit 3D room and the light turns warm." },
+        { title: "Units people actually type", body: "mm, cm, m and ft-in, parsing input like 5′6″, 1.2m or 120+35, in a full Chinese/English UI." },
+      ],
+    },
+    engineering: {
+      lead: "One source of truth, geometry you can test, and an AI import that still works without the AI.",
+      architecture: {
+        caption: "Every way of editing goes through the same store. Select a step to see what it does.",
+        stages: [
+          {
+            label: "Inputs",
+            nodes: [
+              { title: "3D drag · typed values · SVG plan", detail: "Dragging in 3D, typing a coordinate and editing the SVG plan all go through the same action." },
+              { title: "Floor-plan import", detail: "Claude reads rooms, printed sizes, doors and windows from an image, then each room snaps onto the wall faces found in it. A local wall reader takes over without an API key." },
+            ],
+          },
+          { label: "Zustand store", nodes: [{ title: "Single source of truth", detail: "One store holds the building, with undo/redo and cross-tab-safe autosave." }] },
+          { label: "Rules", nodes: [{ title: "Layout check", detail: "Flags overlaps, blocked door swings and doors with no room to open, each with measured numbers, using a separating axis test and 2D ray casts." }] },
+          { label: "Views", nodes: [{ title: "Three.js scene + SVG plan", detail: "React Three Fiber renders the 3D room and the SVG plan renders the same data in 2D, across multi-room buildings with levels, roofs and custom joins." }] },
+        ],
+      },
+      decisions: [
+        { title: "Every edit is the same action", context: "3D drag, typed coordinates and the SVG plan don’t each own state; they all update one Zustand store.", result: "Undo/redo and autosave behave the same however something was moved." },
+        { title: "Furniture as code, not meshes", context: "39 furniture types are generated from their dimensions.", result: "Every piece stays correct at any size." },
+        { title: "Geometry under test", context: "Collision, parsing and layout rules are covered by unit tests.", result: "636 unit tests on geometry, parsing and layout rules." },
+      ],
+    },
+    impact: {
+      stats: [
+        { value: "39", label: "furniture types built from code" },
+        { value: "636", label: "unit tests on geometry, parsing and layout rules" },
+      ],
+      outcomes: [
+        "Floor-plan import works with Claude, and without an API key through the local wall reader.",
+        "A full Chinese/English UI with mm, cm, m and ft-in units.",
+      ],
+    },
   },
 ];
 
@@ -192,58 +386,50 @@ export const publication = {
 
 export const about = {
   intro:
-    "I sit between design and engineering. I like to prototype in code, so the details that usually get lost in handoff, such as type, spacing, motion and state, are the details that ship.",
-  principles: [
-    {
-      title: "Clarity first",
-      body: "Complex systems earn trust when the interface explains itself.",
-    },
-    {
-      title: "Motion with meaning",
-      body: "Animation should explain a change, then get out of the way.",
-    },
-    {
-      title: "Accessible by default",
-      body: "Keyboard, screen reader and reduced-motion support are part of done.",
-    },
-  ],
+    "I sit between design and engineering. I like to prototype in code, so the details that usually get lost in handoff — type, spacing, motion and state — are the details that ship.",
+  // Kept short on purpose: the case studies show the tools in use.
   skills: [
+    { label: "Frontend", items: "TypeScript, React, Next.js, TanStack Query, Redux Toolkit, Tailwind CSS, Three.js, Figma" },
+    { label: "Backend & data", items: "Node.js, FastAPI, PostgreSQL, MySQL, Redis, REST, GraphQL, SSE, WebSockets" },
+    { label: "AI & vision", items: "Anthropic / OpenAI APIs, tool calling, structured outputs, text-to-SQL, evals, OpenCV, OCR" },
+    { label: "Quality & infra", items: "Playwright, Vitest, Jest, Testing Library, AWS S3/SQS, Docker, Terraform, GitHub Actions" },
+  ],
+};
+
+// The studio: practices away from the screen. Put photos in public/studio/ and list them in
+// `images` as { src: "studio/journal-01.jpg", alt: "…", caption: "…" }. Until a practice has
+// an image, its name is set as a typographic plate instead, so nothing looks unfinished.
+export const studio = {
+  intro:
+    "Most of my design sense was learned off-screen: laying out a journal page, mixing a colour, waiting for light, holding a brush still long enough for one good stroke.",
+  practices: [
     {
-      label: "Languages",
-      items: ["TypeScript", "JavaScript", "Python", "SQL", "HTML/CSS"],
+      id: "journal",
+      zh: "手账",
+      en: "Journaling",
+      note: "A page a day on a dot grid, where I practise hierarchy and rhythm with nothing but a pen.",
+      images: [],
     },
     {
-      label: "Frontend",
-      items: [
-        "React", "Next.js", "Redux Toolkit", "TanStack Query", "Tailwind CSS",
-        "Vite", "Ant Design", "Accessibility", "Figma",
-      ],
+      id: "painting",
+      zh: "绘画",
+      en: "Painting",
+      note: "Colour studies and sketches. Most of my palettes start here.",
+      images: [],
     },
     {
-      label: "Backend & Data",
-      items: [
-        "Node.js", "Express", "FastAPI", "REST", "GraphQL", "PostgreSQL",
-        "MySQL", "Redis", "SSE", "WebSockets",
-      ],
+      id: "photography",
+      zh: "摄影",
+      en: "Photography",
+      note: "Light, framing and patience. Waiting for the moment teaches restraint.",
+      images: [],
     },
     {
-      label: "AI & LLM",
-      items: [
-        "OpenAI / Anthropic APIs", "Tool calling", "Structured outputs",
-        "Text-to-SQL", "Prompt engineering", "Evals",
-      ],
-    },
-    {
-      label: "Computer Vision",
-      items: ["OpenCV", "OCR (Tesseract, EasyOCR)", "Predicted-attention heatmaps"],
-    },
-    {
-      label: "Cloud & DevOps",
-      items: ["AWS (S3, SQS)", "Docker", "Terraform", "GitHub Actions", "CI/CD", "OpenTelemetry"],
-    },
-    {
-      label: "Testing",
-      items: ["Jest", "Vitest", "React Testing Library", "Playwright", "MSW"],
+      id: "calligraphy",
+      zh: "书法",
+      en: "Calligraphy",
+      note: "Every stroke is one decision with no undo — a good counterweight to code.",
+      images: [],
     },
   ],
 };

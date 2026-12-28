@@ -3,13 +3,14 @@ import { experience } from "../data/content";
 import Reveal from "./Reveal";
 import "./Experience.css";
 
-const VISIBLE_COUNT = 2;
-
-// Each role shows its first bullets and folds the rest. The newest role starts open.
+// Each role shows its summary and first bullet and folds the rest, so the page reads as a
+// timeline first. Every role starts folded; the case studies carry the detail.
 function Job({ job, defaultOpen }) {
   const [open, setOpen] = useState(defaultOpen);
-  const lead = job.achievements.slice(0, VISIBLE_COUNT);
-  const rest = job.achievements.slice(VISIBLE_COUNT);
+  // A role with a summary needs no lead bullet; one without shows its first achievement.
+  const visible = job.summary ? 0 : 1;
+  const lead = job.achievements.slice(0, visible);
+  const rest = job.achievements.slice(visible);
   const moreId = `${job.company.replace(/\W+/g, "-").toLowerCase()}-more`;
 
   return (
@@ -23,11 +24,13 @@ function Job({ job, defaultOpen }) {
         <p className="job__role">{job.role}</p>
         {job.summary && <p className="job__summary">{job.summary}</p>}
 
-        <ul className="job__achievements">
-          {lead.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+        {lead.length > 0 && (
+          <ul className="job__achievements">
+            {lead.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        )}
 
         {rest.length > 0 && (
           <>
@@ -47,14 +50,12 @@ function Job({ job, defaultOpen }) {
               onClick={() => setOpen((value) => !value)}
             >
               <span className="job__toggle-icon" aria-hidden="true" />
-              {open ? "Show less" : `Show ${rest.length} more`}
+              {open ? "Show less" : `${rest.length} more highlights`}
             </button>
           </>
         )}
 
-        <p className="job__stack">
-          <span className="eyebrow">Tools</span> {job.stack}
-        </p>
+        <p className="job__stack">{job.stack}</p>
       </div>
     </Reveal>
   );
@@ -62,16 +63,20 @@ function Job({ job, defaultOpen }) {
 
 export default function Experience() {
   return (
-    <section id="experience" className="section section--shade" aria-labelledby="experience-title">
+    <section id="experience" className="section" aria-labelledby="experience-title">
       <div className="container">
         <Reveal className="section-head">
-          <p className="eyebrow">Experience</p>
+          <div className="section-head__rule">
+            <span className="eyebrow">02</span>
+            <span className="eyebrow">Experience</span>
+            <span className="eyebrow">2025 — now</span>
+          </div>
           <h2 id="experience-title">Where I&rsquo;ve worked</h2>
         </Reveal>
 
         <ol className="experience__list">
-          {experience.map((job, index) => (
-            <Job key={job.company} job={job} defaultOpen={index === 0} />
+          {experience.map((job) => (
+            <Job key={job.company} job={job} defaultOpen={false} />
           ))}
         </ol>
       </div>

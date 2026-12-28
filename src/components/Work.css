@@ -1,212 +1,215 @@
-.work__list {
+.work__grid {
   display: grid;
-  gap: clamp(5rem, 11vw, 10rem);
+  gap: clamp(4.5rem, 9vw, 8rem) var(--space-5);
 }
 
-.project {
-  display: grid;
-  gap: var(--space-7);
-  align-items: center;
+@media (min-width: 1000px) {
+  .work__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .work-card--wide { grid-column: 1 / -1; }
+  .work-card--major { grid-column: 1 / span 6; }
+
+  /* The narrow card drops below the major one's top edge: an asymmetric, magazine-like step */
+  .work-card--minor {
+    grid-column: 8 / -1;
+    margin-top: clamp(6rem, 14vw, 13rem);
+  }
+
+  /* Wide: plate across eight columns, the text beside it in the remaining four */
+  .work-card--wide {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  .work-card--wide .work-card__text {
+    margin-top: 0;
+  }
+
+  .work-card--flip {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .work-card--flip .work-card__plate {
+    order: 2;
+  }
 }
 
-/* The demo is seen through a frame: an outer mat with light falling in from the upper right */
-.project__visual {
+.work-card {
   position: relative;
-  padding: clamp(0.875rem, 2.2vw, 1.75rem);
-  border: 1px solid var(--color-line);
-  background:
-    radial-gradient(ellipse 80% 70% at 85% 0%, var(--color-light-wash), transparent 70%),
-    linear-gradient(var(--color-deep-wash), var(--color-deep-wash));
 }
 
-/* Small notch of light at the frame's top edge, where the beam enters */
-.project__visual::before {
+/* No border, no box: the plate and the whitespace around it do the framing */
+.work-card__plate {
+  transition: background-color var(--duration-slow) var(--ease-out);
+}
+
+.work-card--wide .work-card__plate {
+  padding-block: clamp(2rem, 6vw, 5rem);
+}
+
+.work-card--minor .work-card__plate {
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.work-card--minor .work-card__plate .plate__inner {
+  width: 100%;
+}
+
+.work-card__plate .plate__inner {
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.cover-still {
+  pointer-events: none;
+  user-select: none;
+}
+
+.work-card__plate .mock {
+  transition: box-shadow var(--duration-slow) var(--ease-out);
+}
+
+.work-card__text {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.work-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+.work-card__meta span:first-child {
+  color: var(--color-light-ink);
+}
+
+.work-card__title {
+  font-size: var(--text-xl);
+}
+
+.work-card--wide .work-card__title {
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem);
+}
+
+.work-card__link {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 92% / 0% 1px;
+  transition: background-size var(--duration-slow) var(--ease-out);
+}
+
+/* The whole card is the link's hit area; the plate keeps its look but routes clicks here */
+.work-card__link::after {
   content: "";
   position: absolute;
-  top: -1px;
-  right: 12%;
-  width: 22%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-light), transparent);
-  box-shadow: 0 0 12px var(--glow);
+  inset: 0;
+  z-index: 3;
 }
 
-/* Large italic numeral: a quiet anchor that catches the light on hover */
-.project__num {
-  display: block;
-  margin-bottom: var(--space-2);
-  font-family: var(--font-display);
-  font-size: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+.work-card__link:focus-visible {
+  outline: none;
+}
+
+.work-card__link:focus-visible::after {
+  outline: 2px solid var(--color-light);
+  outline-offset: 8px;
+  border-radius: var(--radius-lg);
+}
+
+.work-card__tagline {
+  margin-top: var(--space-2);
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
   font-style: italic;
-  font-weight: 300;
-  line-height: 0.9;
-  color: var(--color-text-faint);
-  transition: color var(--duration-slow) ease, text-shadow var(--duration-slow) ease;
+  color: var(--color-text-soft);
 }
 
-.project:hover .project__num {
-  color: var(--color-light-ink);
-  text-shadow: 0 0 30px var(--glow);
+.work-card__summary {
+  max-width: 54ch;
+  color: var(--color-text-soft);
 }
 
-.project__title {
-  margin: var(--space-3) 0 var(--space-2);
-  font-size: var(--text-xl);
-  font-weight: 400;
+.work-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-self: start;
+  font-size: var(--text-sm);
+  font-weight: 500;
 }
 
-.project__meta {
-  margin-bottom: var(--space-5);
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.04em;
-  color: var(--color-text-faint);
+.work-card__body {
+  display: grid;
+  gap: var(--space-4);
 }
 
-/* Big-number callouts */
+/* Hover: the product lifts a little off its plate, the title underlines, the arrow leans in.
+   Each says "this opens" without moving the layout. */
+@media (hover: hover) {
+  .work-card:hover .work-card__plate {
+    background-color: color-mix(in srgb, var(--plate) 88%, var(--color-text));
+  }
+
+  .work-card:hover .plate__inner {
+    transform: translateY(-6px);
+  }
+
+  .work-card:hover .mock {
+    box-shadow: 0 44px 70px -36px rgba(40, 25, 10, 0.4), 0 2px 6px -2px rgba(40, 25, 10, 0.1);
+  }
+
+  .work-card:hover .work-card__link {
+    background-size: 100% 1px;
+  }
+
+  .work-card:hover .work-card__cta .button__arrow {
+    transform: translateX(4px);
+  }
+}
+
+.work-card:focus-within .work-card__link {
+  background-size: 100% 1px;
+}
+
+/* Big-number callouts (shared with the case study pages) */
 .stats {
   display: flex;
   flex-wrap: wrap;
-  /* Top-align every stat. The default (stretch) made short-labelled stats taller, and since
-     their content packs to the bottom (column-reverse) the numbers ended up at different heights. */
   align-items: flex-start;
-  gap: var(--space-5) var(--space-6);
-  margin: var(--space-6) 0 0;
+  gap: var(--space-5) var(--space-7);
 }
 
 .stat {
   display: flex;
   flex-direction: column-reverse; /* value first visually, term first in the DOM */
-  min-width: 6.5rem;
+  min-width: 7rem;
 }
 
 .stat__value {
-  margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
-  font-weight: 400;
-  white-space: nowrap;
+  font-size: clamp(2.5rem, 1.6rem + 2.6vw, 4rem);
   line-height: 1;
-  color: var(--color-light-ink);
-  text-shadow: 0 0 24px var(--glow);
+  white-space: nowrap;
 }
 
 .stat__label {
-  max-width: 10rem;
+  max-width: 12rem;
   margin-top: var(--space-2);
   font-size: var(--text-xs);
   line-height: 1.5;
-  color: var(--color-text-soft);
+  color: var(--color-text-faint);
 }
 
-.project__summary {
-  max-width: 48ch;
-  font-size: var(--text-lg);
-  line-height: 1.6;
-  color: var(--color-text-soft);
-}
-
-.project__highlights {
-  display: grid;
-  gap: var(--space-3);
-  margin: var(--space-6) 0;
-  padding-top: var(--space-5);
+.stats--compact {
+  gap: var(--space-4) var(--space-6);
+  padding-top: var(--space-4);
   border-top: 1px solid var(--color-line);
-  font-size: var(--text-sm);
-  line-height: 1.6;
 }
 
-.project__highlights li {
-  display: flex;
-  gap: var(--space-3);
-}
-
-.project__highlights li::before {
-  content: "";
-  flex: none;
-  width: 4px;
-  height: 4px;
-  margin-top: 0.7em;
-  border-radius: 50%;
-  background: var(--color-light);
-  box-shadow: 0 0 6px var(--glow);
-}
-
-.project__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  margin-bottom: var(--space-6);
-}
-
-@media (min-width: 960px) {
-  .project {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    gap: clamp(3rem, 7vw, 7rem);
-  }
-
-  .project--flip {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  }
-
-  .project--flip .project__visual {
-    order: 2;
-  }
-
-  /* Mirror the light so it always enters from the outer edge */
-  .project--flip .project__visual {
-    background:
-      radial-gradient(ellipse 80% 70% at 15% 0%, var(--color-light-wash), transparent 70%),
-      linear-gradient(var(--color-deep-wash), var(--color-deep-wash));
-  }
-
-  .project--flip .project__visual::before {
-    right: auto;
-    left: 12%;
-  }
-}
-
-/* The frame opens like a round window as the project arrives */
-@media (prefers-reduced-motion: no-preference) {
-  .project__visual {
-    clip-path: circle(100% at 50% 50%);
-    transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-    transition: clip-path 1600ms var(--ease-out) 120ms, transform 800ms var(--ease-out);
-  }
-
-  /* Held down, the frame settles flat quickly so a drag inside the demo lands true */
-  .project__visual.is-pressed {
-    transition: clip-path 1600ms var(--ease-out) 120ms, transform 160ms var(--ease-out);
-  }
-
-  /* A glare on the glass follows the pointer (useFrameTilt.js) */
-  .project__visual::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: radial-gradient(
-      circle at var(--gx, 70%) var(--gy, 0%),
-      rgba(var(--beam-rgb), 0.14),
-      transparent 55%
-    );
-    mix-blend-mode: screen;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--duration-slow) ease;
-  }
-
-  .project__visual.is-tilting::after {
-    opacity: 1;
-  }
-
-  .project.reveal:not(.is-visible) .project__visual {
-    clip-path: circle(0% at 50% 50%);
-  }
-}
-
-.project__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 24px;
+.stats--compact .stat__value {
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
 }
