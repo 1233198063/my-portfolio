@@ -1,0 +1,176 @@
+.arch__board {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-surface);
+}
+
+/* Stages sit on a track, like stops on a line. The track fills up to the current stage. */
+.arch__stages {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.arch__stage {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
+}
+
+.arch__stage::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  bottom: calc(var(--space-5) * -1);
+  width: 2px;
+  background: linear-gradient(var(--color-light), var(--color-light)) no-repeat 0 0 / 100% 0%,
+    var(--color-line);
+  transition: background-size var(--duration-slow) var(--ease-out);
+}
+
+.arch__stage:last-child::before {
+  bottom: 0;
+}
+
+.arch__stage.is-passed::before,
+.arch__stage.is-current::before {
+  background-size: 100% 100%;
+}
+
+/* The stop itself */
+.arch__stage::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 0.15rem;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--color-line-strong);
+  border-radius: 50%;
+  background: var(--color-surface);
+  transition: border-color var(--duration-base) ease, background-color var(--duration-base) ease;
+}
+
+.arch__stage.is-passed::after,
+.arch__stage.is-current::after {
+  border-color: var(--color-light);
+}
+
+.arch__stage.is-current::after {
+  background: var(--color-light);
+}
+
+.arch__stage-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.04em;
+  color: var(--color-text-faint);
+}
+
+.arch__node {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease,
+    box-shadow var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+}
+
+.arch__node:hover {
+  border-color: var(--color-line-strong);
+  transform: translateY(-2px);
+}
+
+.arch__node.is-active {
+  border-color: var(--color-text);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.arch__node-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--color-text-faint);
+}
+
+.arch__node.is-active .arch__node-num {
+  color: var(--color-light-ink);
+}
+
+@media (min-width: 900px) {
+  .arch__stages {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .arch__stage {
+    padding-left: 0;
+    padding-top: var(--space-5);
+  }
+
+  .arch__stage::before {
+    left: 0;
+    right: calc(var(--space-3) * -1);
+    top: 0.3rem;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+    background: linear-gradient(var(--color-light), var(--color-light)) no-repeat 0 0 / 0% 100%,
+      var(--color-line);
+  }
+
+  .arch__stage:last-child::before {
+    right: 0;
+  }
+
+  .arch__stage.is-passed::before {
+    background-size: 100% 100%;
+  }
+
+  /* The current stage's track fills only to its own stop */
+  .arch__stage.is-current::before {
+    background-size: 6px 100%;
+  }
+
+  .arch__stage::after {
+    left: 0;
+    top: -0.05rem;
+  }
+}
+
+.arch__detail {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-line);
+}
+
+.arch__detail-text {
+  max-width: 62ch;
+  margin-top: var(--space-2);
+  font-size: var(--text-lg);
+  line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arch__detail-text {
+    animation: arch-detail-in var(--duration-base) var(--ease-out) both;
+  }
+}
+
+@keyframes arch-detail-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

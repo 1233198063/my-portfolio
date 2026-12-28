@@ -3,14 +3,14 @@ import { flushSync } from "react-dom";
 import usePrefersReducedMotion from "./usePrefersReducedMotion";
 
 const STORAGE_KEY = "theme";
-const THEME_COLOR = { dark: "#12110e", light: "#f1e6d0" };
+const THEME_COLOR = { dark: "#111113", light: "#f4f4f1" };
 
 // The theme lives on <html data-theme>, set before first paint by the inline script in
-// public/index.html. Dark (dusk) is the default; light (dawn) is opt-in and remembered.
+// public/index.html. Light (paper) is the default; dark is opt-in and remembered.
 const readTheme = () =>
-  typeof document !== "undefined" && document.documentElement.dataset.theme === "light"
-    ? "light"
-    : "dark";
+  typeof document !== "undefined" && document.documentElement.dataset.theme === "dark"
+    ? "dark"
+    : "light";
 
 export default function useTheme() {
   const reduced = usePrefersReducedMotion();
@@ -36,25 +36,19 @@ export default function useTheme() {
         return;
       }
 
-      // The new theme opens out of the toggle as a growing circle, like stepping through a round window.
+      // The new theme opens out of the toggle as a growing circle, so the change has a visible source.
       const rect = event?.currentTarget?.getBoundingClientRect();
       const x = rect ? rect.left + rect.width / 2 : window.innerWidth;
       const y = rect ? rect.top + rect.height / 2 : 0;
       const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
 
-      // The page is a frozen snapshot during the transition; this lets the system cursor stand in
-      // for the swallow cursor until it ends (see SwallowCursor.css).
-      const root = document.documentElement;
-      root.classList.add("is-switching-theme");
       const transition = document.startViewTransition(apply);
-      const restoreCursor = () => root.classList.remove("is-switching-theme");
-      transition.finished.then(restoreCursor, restoreCursor);
       transition.ready
         .then(() => {
           document.documentElement.animate(
             { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
             {
-              duration: 1100,
+              duration: 700,
               easing: "cubic-bezier(0.22, 1, 0.36, 1)",
               pseudoElement: "::view-transition-new(root)",
             }

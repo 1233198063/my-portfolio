@@ -1,0 +1,182 @@
+/* The studio reads as a journal spread: dot-grid paper, taped-in plates, handwritten scale */
+.studio {
+  background-color: var(--color-surface);
+}
+
+.studio__grid {
+  display: grid;
+  gap: var(--space-8) var(--space-5);
+}
+
+@media (min-width: 760px) {
+  .studio__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  /* A loose, pinned-up arrangement: different widths, shapes and drops */
+  .studio__item--journal { grid-column: 1 / span 5; }
+  .studio__item--painting { grid-column: 7 / span 6; margin-top: var(--space-9); }
+  .studio__item--photography { grid-column: 2 / span 6; }
+  .studio__item--calligraphy { grid-column: 9 / span 4; margin-top: calc(var(--space-9) * -1); }
+}
+
+.studio__frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--duration-slow) var(--ease-out), box-shadow var(--duration-slow) var(--ease-out);
+}
+
+.studio__item--journal .studio__frame { aspect-ratio: 4 / 5; rotate: -0.6deg; }
+.studio__item--painting .studio__frame { aspect-ratio: 4 / 3; rotate: 0.5deg; }
+.studio__item--photography .studio__frame { aspect-ratio: 3 / 2; rotate: 0.3deg; }
+.studio__item--calligraphy .studio__frame { aspect-ratio: 3 / 5; rotate: -0.4deg; }
+
+/* Picked up: the plate straightens and lifts, as a photo does when you take it off the wall */
+@media (hover: hover) {
+  .studio__item:hover .studio__frame {
+    rotate: 0deg;
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+.studio__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.studio__thumbs {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.studio__thumbs img {
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.studio__caption {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  max-width: 40ch;
+}
+
+.studio__name {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: var(--text-lg);
+}
+
+.studio__zh {
+  font-family: var(--font-cjk);
+  font-size: 0.85em;
+  color: var(--color-light-ink);
+}
+
+.studio__caption p {
+  font-size: var(--text-sm);
+  color: var(--color-text-soft);
+}
+
+/* ---------- Typographic plates ---------- */
+.studio-plate {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--plate-studio);
+  overflow: hidden;
+}
+
+.studio-plate__zh {
+  font-family: var(--font-cjk);
+  font-size: clamp(3rem, 2rem + 4vw, 6rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--color-text);
+}
+
+.studio-plate--journal {
+  background-color: var(--color-bg);
+  background-image: radial-gradient(var(--color-line-strong) 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+.studio-plate--painting {
+  background-color: var(--plate-analysis);
+}
+
+.studio-plate__swatches {
+  position: absolute;
+  left: 8%;
+  bottom: 10%;
+  display: flex;
+  gap: 8px;
+}
+
+.studio-plate__swatches i {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
+  opacity: 0.85;
+}
+
+.studio-plate__swatches i:nth-child(1) { background: var(--color-light); }
+.studio-plate__swatches i:nth-child(2) { background: var(--swatch-ink); }
+.studio-plate__swatches i:nth-child(3) { background: var(--color-mark); }
+.studio-plate__swatches i:nth-child(4) { background: var(--swatch-rose); }
+
+.studio-plate--photography {
+  background-color: var(--plate-crm);
+}
+
+/* Viewfinder corners */
+.studio-plate__finder {
+  position: absolute;
+  inset: 12%;
+  background:
+    linear-gradient(var(--color-text), var(--color-text)) 0 0 / 18px 1px,
+    linear-gradient(var(--color-text), var(--color-text)) 0 0 / 1px 18px,
+    linear-gradient(var(--color-text), var(--color-text)) 100% 0 / 18px 1px,
+    linear-gradient(var(--color-text), var(--color-text)) 100% 0 / 1px 18px,
+    linear-gradient(var(--color-text), var(--color-text)) 0 100% / 18px 1px,
+    linear-gradient(var(--color-text), var(--color-text)) 0 100% / 1px 18px,
+    linear-gradient(var(--color-text), var(--color-text)) 100% 100% / 18px 1px,
+    linear-gradient(var(--color-text), var(--color-text)) 100% 100% / 1px 18px;
+  background-repeat: no-repeat;
+  opacity: 0.55;
+}
+
+/* Calligraphy: set vertically, as on a hanging scroll, with a seal below */
+.studio-plate--calligraphy {
+  align-content: center;
+  gap: var(--space-5);
+  background-color: var(--color-bg);
+}
+
+.studio-plate--calligraphy .studio-plate__zh {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.3em;
+}
+
+.studio-plate__seal {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 3px;
+  background: var(--color-seal);
+  color: var(--color-on-seal);
+  font-family: var(--font-cjk);
+  font-size: 1.05rem;
+}

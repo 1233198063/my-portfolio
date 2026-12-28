@@ -1,18 +1,12 @@
 /* Shared frame and primitives for the interactive project demos (see Demos.css) */
 .mock {
-  border: 1px solid var(--color-line-strong);
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-md);
   background: var(--color-surface);
   overflow: hidden;
   box-shadow: var(--shadow-lift);
   transition: box-shadow var(--duration-slow) var(--ease-out),
     border-color var(--duration-slow) ease;
-}
-
-/* On hover the window catches a rim of light */
-.project:hover .mock {
-  border-color: color-mix(in srgb, var(--color-light) 55%, transparent);
-  box-shadow: var(--shadow-lift), 0 0 48px -12px var(--glow);
 }
 
 .mock__bar {
@@ -77,8 +71,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mock,
-  .project:hover .mock {
+  .mock {
     transition: none;
   }
 }

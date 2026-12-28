@@ -430,6 +430,7 @@
   gap: 2px;
   min-height: 0;
   padding: 8px 10px;
+  overflow-y: auto; /* a long batch scrolls inside the list instead of spilling over the footer */
 }
 
 .ia__row {
@@ -839,7 +840,7 @@
 }
 
 .is-preview .rp__status {
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-size: 0.95rem;
   font-style: italic;
 }
