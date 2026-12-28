@@ -96,7 +96,7 @@ export const featuredProjects = [
       "A browser-based 3D room planner. In Edit mode it works like a small CAD tool, with real dimensions, snapping and live clearances; in Preview the panels fall away and the light turns warm.",
     stats: [
       { value: "39", label: "furniture types built from code, correct at any size" },
-      { value: "630", label: "unit tests on geometry, parsing and layout rules" },
+      { value: "636", label: "unit tests on geometry, parsing and layout rules" },
     ],
     highlights: [
       "Floor-plan import where Claude reads rooms, printed sizes, doors and windows, then snaps each room onto the wall faces found in the image; a local wall reader takes over without an API key",
@@ -105,8 +105,9 @@ export const featuredProjects = [
       "Multi-room buildings with levels, roofs and custom joins, a full Chinese/English UI, and mm/cm/m/ft-in units that parse input like 5'6\", 1.2m or 120+35",
     ],
     tags: ["React", "TypeScript", "Three.js", "React Three Fiber", "Zustand", "Claude API", "Vitest"],
-    href: "https://github.com/1233198063/room-atelier",
-    linkLabel: "View on GitHub",
+    href: "https://1233198063.github.io/room-atelier/",
+    linkLabel: "Open the live editor",
+    sourceHref: "https://github.com/1233198063/room-atelier",
   },
 ];
 

@@ -49,7 +49,10 @@ function FeaturedProject({ project, index }) {
             <li key={tag} className="tag">{tag}</li>
           ))}
         </ul>
-        <ProjectLink href={project.href} label={project.linkLabel ?? `View ${project.title}`} />
+        <div className="project__links">
+          <ProjectLink href={project.href} label={project.linkLabel ?? `View ${project.title}`} />
+          <ProjectLink href={project.sourceHref} label="View code on GitHub" />
+        </div>
       </div>
     </Reveal>
   );

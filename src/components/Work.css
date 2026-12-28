@@ -204,3 +204,9 @@
     clip-path: circle(0% at 50% 50%);
   }
 }
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
