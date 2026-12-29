@@ -1,0 +1,637 @@
+/* A clear PVC zip pouch of stickers, the kind sold in Japanese stationery shops.
+   Every size is in container units (cqw) of the stage, so the stickers, the zip and the
+   charm keep their places at any width. The bag spans x 7–93, y 30–92. */
+.bag__stage {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 100 / 96;
+  container-type: inline-size;
+}
+
+.bag__hint {
+  position: absolute;
+  left: 6cqw;
+  top: 6.5cqw;
+  font-family: var(--font-hand);
+  font-size: max(1.1rem, 3.6cqw);
+  line-height: 1.05;
+  color: var(--color-light-ink);
+  rotate: -2.5deg;
+  transition: opacity var(--duration-base) ease;
+}
+
+/* A loose pen arrow from the note down to the bag's opening */
+.bag__arrow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--color-light);
+  stroke-width: 0.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity var(--duration-base) ease;
+}
+
+.bag__stage.has-picked .bag__hint,
+.bag__stage.has-picked .bag__arrow {
+  opacity: 0;
+}
+
+/* ---------- The pouch ---------- */
+.bag__ground,
+.bag__back,
+.bag__front {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Soft contact shadow on the desk, wider than it is tall */
+.bag__ground {
+  z-index: 0;
+  left: 11cqw;
+  top: 85cqw;
+  width: 78cqw;
+  height: 11cqw;
+  background: radial-gradient(ellipse at 50% 45%, rgba(40, 20, 40, 0.2), rgba(40, 20, 40, 0.07) 45%, transparent 70%);
+  filter: blur(3px);
+}
+
+.bag__back,
+.bag__front {
+  left: 7cqw;
+  top: 30cqw;
+  width: 86cqw;
+  height: 62cqw;
+  border-radius: 3cqw 3cqw 4cqw 4cqw;
+}
+
+/* Back sheet: frosted, a little milky, catching the shadows of what lies on it */
+.bag__back {
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.2)),
+    color-mix(in srgb, var(--st-lilac) 7%, transparent);
+  box-shadow: 0 1.2cqw 2.6cqw -1.2cqw rgba(40, 20, 40, 0.22), inset 0 -1.5cqw 3cqw -2cqw rgba(40, 20, 40, 0.12);
+}
+
+/* Front sheet: clear PVC. It mutes what's behind it a touch, so a sticker taken out of
+   the bag visibly brightens. Two hairlines make the double edge of welded plastic. */
+.bag__front {
+  z-index: 20;
+  overflow: hidden;
+  border: 1px solid rgba(40, 20, 40, 0.14);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05) 42%, rgba(255, 255, 255, 0.16)),
+    radial-gradient(ellipse at 8% 96%, rgba(255, 255, 255, 0.35), transparent 22%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8), inset 0 0 0 0.8cqw rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: saturate(0.8) brightness(1.04) blur(0.3px);
+  backdrop-filter: saturate(0.8) brightness(1.04) blur(0.3px);
+}
+
+/* A specular line just under the zip, where the plastic bends */
+.bag__front::before {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 30%;
+  top: 6.6cqw;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.95) 20%, rgba(255, 255, 255, 0.6) 70%, transparent);
+}
+
+/* Frosted grain */
+.bag__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* The heat-sealed seam: a pressed line set in from the edge, lit along its top */
+.bag__seal {
+  position: absolute;
+  left: 1.4cqw;
+  right: 1.4cqw;
+  top: 7.6cqw;
+  bottom: 1.4cqw;
+  border: 1px solid rgba(40, 20, 40, 0.07);
+  border-radius: 1.6cqw 1.6cqw 2.6cqw 2.6cqw;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* The zip track: two strips of tape and a row of interlocking teeth, with end stops */
+.bag__zip {
+  position: absolute;
+  top: 1.6cqw;
+  height: 3.8cqw;
+  border-radius: 1cqw;
+  border-top: 1px solid rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--st-plum) 62%, transparent) 0 0.45cqw, color-mix(in srgb, var(--st-plum) 24%, transparent) 0.45cqw 0.9cqw) 0 50% / 100% 1.1cqw no-repeat,
+    linear-gradient(180deg, color-mix(in srgb, var(--st-lilac) 70%, white), color-mix(in srgb, var(--st-lilac) 50%, white));
+  box-shadow: 0 0.4cqw 0.8cqw -0.4cqw rgba(40, 20, 40, 0.25);
+}
+
+/* The zip follows the slider: --zip is its centre in % of the stage, and the front sheet
+   starts at x = 7. The runs ease to a new position, except while the slider is in hand. */
+.bag__zip--open,
+.bag__zip--closed,
+.bag__mouth,
+.bag__slider {
+  transition: left 600ms var(--ease-out), width 600ms var(--ease-out);
+}
+
+.bag__stage.is-zipping .bag__zip--open,
+.bag__stage.is-zipping .bag__zip--closed,
+.bag__stage.is-zipping .bag__mouth,
+.bag__stage.is-zipping .bag__slider {
+  transition: none;
+}
+
+/* Closed: from the slider to the right-hand end stop */
+.bag__zip--closed {
+  left: calc((var(--zip) - 7) * 1cqw);
+  right: 1.2cqw;
+}
+
+.bag__zip--closed::after {
+  content: "";
+  position: absolute;
+  right: 0.4cqw;
+  top: 50%;
+  width: 1.4cqw;
+  height: 2.4cqw;
+  border-radius: 0.5cqw;
+  background: color-mix(in srgb, var(--st-plum) 75%, white);
+  translate: 0 -50%;
+}
+
+/* Open: the two tapes have parted, each keeping half the teeth on its inner edge */
+.bag__zip--open {
+  left: 1.2cqw;
+  width: max(0px, calc((var(--zip) - 8.2) * 1cqw));
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.bag__zip--open::before,
+.bag__zip--open::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.7cqw;
+  border-radius: 1cqw;
+  box-shadow: 0 0.3cqw 0.6cqw -0.3cqw rgba(40, 20, 40, 0.25);
+}
+
+.bag__zip--open::before {
+  top: -0.9cqw;
+  rotate: -0.6deg;
+  transform-origin: right;
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--st-plum) 62%, transparent) 0 0.45cqw, transparent 0.45cqw 0.9cqw) 0 100% / 100% 0.55cqw no-repeat,
+    linear-gradient(180deg, color-mix(in srgb, var(--st-lilac) 70%, white), color-mix(in srgb, var(--st-lilac) 52%, white));
+}
+
+.bag__zip--open::after {
+  top: 3.1cqw;
+  rotate: 0.5deg;
+  transform-origin: right;
+  background:
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--st-plum) 62%, transparent) 0 0.45cqw, transparent 0.45cqw 0.9cqw) 0 0 / 100% 0.55cqw no-repeat,
+    linear-gradient(180deg, color-mix(in srgb, var(--st-lilac) 52%, white), color-mix(in srgb, var(--st-lilac) 70%, white));
+}
+
+/* The mouth between the parted tapes: a little shadow, the inside of the bag */
+.bag__mouth {
+  position: absolute;
+  left: 1.6cqw;
+  width: max(0px, calc((var(--zip) - 10) * 1cqw));
+  top: 0.9cqw;
+  height: 3.2cqw;
+  border-radius: 1.2cqw;
+  background: linear-gradient(180deg, rgba(40, 20, 40, 0.2), rgba(40, 20, 40, 0.05));
+}
+
+/* Shine: one wide soft band and one thin streak across the plastic */
+.bag__shine {
+  position: absolute;
+  top: -10%;
+  left: 14%;
+  width: 11%;
+  height: 120%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.06) 70%, transparent);
+  transform: skewX(-18deg);
+}
+
+.bag__shine::after {
+  content: "";
+  position: absolute;
+  left: 150%;
+  top: 0;
+  width: 18%;
+  height: 100%;
+  background: inherit;
+  opacity: 0.8;
+}
+
+/* ---------- Zip slider, pull tab and charm ---------- */
+.bag__slider {
+  position: absolute;
+  z-index: 25;
+  left: calc((var(--zip) - 3.3) * 1cqw);
+  top: 30.9cqw;
+  width: 6.6cqw;
+  height: 4.8cqw;
+  border-radius: 1.2cqw 1.2cqw 2.2cqw 2.2cqw;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--st-plum) 55%, white), var(--st-plum) 70%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0.4cqw 0.8cqw rgba(40, 20, 40, 0.3);
+  cursor: grab;
+  touch-action: none; /* the slider drags under a finger too */
+}
+
+.bag__stage.is-zipping,
+.bag__stage.is-zipping * {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* A bigger, invisible hit area: the slider itself is small */
+.bag__slider::before {
+  content: "";
+  position: absolute;
+  inset: -2.4cqw -2.4cqw -6cqw;
+}
+
+.bag__slider:focus-visible {
+  outline-offset: 3px;
+}
+
+.bag__zip-label {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  margin-bottom: 1.2cqw;
+  padding: 0.25em 0.75em;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: max(0.72rem, 1.9cqw);
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity var(--duration-fast) ease, transform var(--duration-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .bag__stage:not(.is-zipping):not(.has-picked) .bag__slider:hover .bag__zip-label {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.bag__slider:focus-visible .bag__zip-label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* A tab with a hole, hanging from the slider */
+.bag__pull {
+  position: absolute;
+  left: 50%;
+  top: 2.8cqw;
+  width: 3.6cqw;
+  height: 7.4cqw;
+  margin-left: -1.8cqw;
+  border-radius: 1.8cqw;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--st-plum) 70%, white), var(--st-plum) 60%);
+  -webkit-mask: radial-gradient(circle at 50% 78%, transparent 0.7cqw, #000 0.78cqw);
+  mask: radial-gradient(circle at 50% 78%, transparent 0.7cqw, #000 0.78cqw);
+  /* Points along the pull (set from JS); hangs straight down at rest */
+  rotate: var(--pull, 0deg);
+  transform-origin: 50% 0;
+}
+
+/* A YL acrylic charm on a small ring, hanging from the tab's hole. It is a sibling of the
+   tab (not a child), so the tab's hole mask doesn't clip it. */
+.bag__charm {
+  position: absolute;
+  left: 50%;
+  top: 8cqw;
+  width: 8cqw;
+  margin-left: -4cqw;
+  /* Rides on the tab's hole (--hx, --hy) and hangs under gravity, swinging (--swing) */
+  translate: var(--hx, 0cqw) var(--hy, 0cqw);
+  transform-origin: 50% 0.6cqw;
+  rotate: var(--swing, 0deg);
+  pointer-events: none;
+}
+
+.bag__ring {
+  position: absolute;
+  left: 50%;
+  top: -0.4cqw;
+  width: 2.2cqw;
+  height: 2.2cqw;
+  margin-left: -1.1cqw;
+  border: 0.45cqw solid color-mix(in srgb, var(--color-text) 30%, #d9d4dc);
+  border-radius: 50%;
+}
+
+.bag__tag {
+  position: absolute;
+  left: 50%;
+  top: 1.5cqw;
+  display: grid;
+  place-items: center;
+  width: 7.6cqw;
+  height: 7.6cqw;
+  margin-left: -3.8cqw;
+  border-radius: 2cqw;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 45%),
+    var(--st-pink);
+  box-shadow: inset 0 0 0 0.35cqw rgba(255, 255, 255, 0.7), 0 0.6cqw 1.2cqw -0.3cqw rgba(40, 20, 40, 0.35);
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: 800;
+  font-size: 2.8cqw;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--st-plum);
+  rotate: 8deg;
+}
+
+/* ---------- Stickers ----------
+   transform = rest/hover/out position (--tx, --ty, --r, --s) + live drag offset (--mx, --my,
+   --lean, set from JS). Changing state changes the variables; the transition does the rest. */
+.sticker {
+  --tx: 0px;
+  --ty: 0px;
+  --r: var(--tilt);
+  --s: 1;
+  --lift: 0;
+  position: absolute;
+  z-index: var(--z);
+  left: calc((var(--x) - var(--size) / 2) * 1cqw);
+  top: calc((var(--y) - var(--size) / 2) * 1cqw);
+  width: calc(var(--size) * 1cqw);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 30%;
+  background: none;
+  cursor: grab;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transform: translate(calc(var(--tx) + var(--mx, 0px)), calc(var(--ty) + var(--my, 0px) + var(--sink, 0px)))
+    rotate(calc(var(--r) + var(--lean, 0deg))) scale(var(--s));
+  /* Going back in: the sticker drops behind the front plastic only once it has landed */
+  transition: transform 650ms var(--ease-spring), z-index 0s linear 650ms;
+}
+
+.sticker--filler {
+  pointer-events: none;
+}
+
+.sticker svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  /* Colour (muted while dragged inside the bag), then the die-cut edge from four hard white
+     shadows, then a soft shadow that deepens with the layer and with how high it's lifted */
+  filter: saturate(var(--sat, 1))
+    drop-shadow(1.6px 0 0 var(--st-edge)) drop-shadow(-1.6px 0 0 var(--st-edge))
+    drop-shadow(0 1.6px 0 var(--st-edge)) drop-shadow(0 -1.6px 0 var(--st-edge))
+    drop-shadow(0 calc(1px + var(--depth) * 4px + var(--lift) * 3px) calc(2px + var(--depth) * 5px + var(--lift) * 4px) rgba(40, 20, 40, calc(0.1 + var(--depth) * 0.14 + var(--lift) * 0.03)));
+  transition: filter var(--duration-base) ease;
+}
+
+/* The room peeks out of the opening; as the zip closes past halfway it slides back in */
+.sticker--room:not(.is-out) {
+  --sink: calc(max(0, 0.45 - var(--open)) * 16cqw);
+}
+
+/* State 2, hover: lifted, a touch bigger, mostly straightened, with its name */
+@media (hover: hover) {
+  .sticker:not(.is-out):not(.is-dragging):not(.sticker--filler):hover {
+    --ty: -1.8cqw;
+    --r: calc(var(--tilt) * 0.35);
+    --s: 1.08;
+    --lift: 1;
+  }
+
+  .sticker.is-out:not(.is-dragging):hover {
+    --s: calc(var(--scale) * 1.03);
+  }
+}
+
+.sticker__label {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  margin-bottom: 1cqw;
+  padding: 0.25em 0.75em;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: max(0.72rem, 1.9cqw);
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px) rotate(calc(var(--r) * -1));
+  transition: opacity var(--duration-fast) ease, transform var(--duration-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .sticker:not(.is-out):not(.is-dragging):hover .sticker__label {
+    opacity: 1;
+    transform: translate(-50%, 0) rotate(calc(var(--r) * -1));
+  }
+}
+
+.sticker:not(.is-out):focus-visible .sticker__label {
+  opacity: 1;
+  transform: translate(-50%, 0) rotate(calc(var(--r) * -1));
+}
+
+/* State 4, selected: out of the bag, above the plastic, at full colour */
+.sticker.is-out {
+  --tx: calc(var(--dx) * 1cqw);
+  --ty: calc(var(--dy) * 1cqw);
+  --r: -3deg;
+  --s: var(--scale);
+  --lift: 2;
+  z-index: 30;
+  transition: transform 650ms var(--ease-spring), z-index 0s;
+}
+
+/* State 3, dragging: in hand. It follows the pointer with no lag; on release the
+   transition comes back and springs it home */
+.sticker.is-dragging {
+  --lift: 2.5;
+  z-index: 40;
+  cursor: grabbing;
+  transition: none;
+}
+
+.sticker.is-dragging:not(.is-out) {
+  --s: 1.12;
+  --r: calc(var(--tilt) * 0.3);
+}
+
+.bag__stage.is-dragging,
+.bag__stage.is-dragging * {
+  cursor: grabbing;
+}
+
+.sticker:focus-visible {
+  outline-offset: 4px;
+}
+
+/* ---------- Night: the same pouch under a lamp ---------- */
+:root[data-theme="dark"] .bag__back {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  box-shadow: 0 1.2cqw 2.6cqw -1cqw rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="dark"] .bag__front {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02) 42%, rgba(255, 255, 255, 0.06));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22), inset 0 0 0 0.8cqw rgba(255, 255, 255, 0.04);
+}
+
+:root[data-theme="dark"] .bag__shine {
+  opacity: 0.35;
+}
+
+:root[data-theme="dark"] .bag__ground {
+  background: radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0.55), transparent 70%);
+}
+
+/* ---------- The note under the bag ---------- */
+.bag__note {
+  min-height: 6rem;
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
+  font-size: var(--text-sm);
+  color: var(--color-text-soft);
+}
+
+.bag__note-body {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 46ch;
+}
+
+.bag__note-body--picked {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--space-5);
+  align-items: start;
+  max-width: none;
+}
+
+@media (max-width: 560px) {
+  .bag__note-body--picked {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bag__note-text {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.bag__note-title {
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
+  font-size: var(--text-lg);
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+.bag__note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-2);
+}
+
+.bag__reset {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-sm);
+  color: var(--color-text-faint);
+  cursor: pointer;
+}
+
+.bag__reset:hover {
+  color: var(--color-text);
+}
+
+.bag__note-tip {
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+}
+
+/* Preview: a real screenshot, or the project's demo as a scaled-down still */
+.bag__preview img,
+.bag__preview-still {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+.bag__preview img {
+  object-fit: cover;
+  object-position: top left;
+}
+
+.bag__preview-still {
+  display: block;
+  padding: 0.5rem;
+  overflow: hidden;
+}
+
+.bag__preview-scale {
+  width: 200%;
+  transform: scale(0.5);
+  transform-origin: 0 0;
+}
+
+.bag__preview figcaption {
+  margin-top: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-faint);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bag__note-body {
+    animation: note-settle var(--duration-base) var(--ease-out) both;
+  }
+}
+
+@keyframes note-settle {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

@@ -15,7 +15,7 @@ export default function Contact() {
               <span className="eyebrow">Contact</span>
             </div>
             <h2 id="contact-title" className="contact__title">
-              Let&rsquo;s build something <em>thoughtful</em>.
+              Let&rsquo;s build something thoughtful.
             </h2>
             <div className="contact__row">
               <a className="contact__email" href={`mailto:${profile.email}`}>

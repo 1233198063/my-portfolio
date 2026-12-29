@@ -15,7 +15,6 @@ function WorkCard({ project, index }) {
   return (
     <Reveal as="article" className={`work-card work-card--${layout}`} aria-labelledby={`${project.id}-title`}>
       <div className={`work-card__plate plate plate--${project.id}`}>
-        <span className="tape tape--top" aria-hidden="true" />
         <div className="plate__inner">
           <ProjectCover project={project} />
         </div>
@@ -53,13 +52,9 @@ export default function Work() {
         <Reveal className="section-head">
           <div className="section-head__rule">
             <span className="eyebrow">01</span>
-            <span className="eyebrow">Selected work</span>
-            <span className="eyebrow">Case studies 01–{String(featuredProjects.length).padStart(2, "0")}</span>
+            <span className="eyebrow">{String(featuredProjects.length).padStart(2, "0")} case studies</span>
           </div>
-          <h2 id="work-title">Products I&rsquo;ve <em>designed</em> and built</h2>
-          <p className="section-head__lede">
-            Each one is told the same way: the problem, the design, the engineering behind it, and what changed.
-          </p>
+          <h2 id="work-title">Selected Work</h2>
         </Reveal>
 
         <div className="work__grid">

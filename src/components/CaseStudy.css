@@ -87,6 +87,12 @@
   padding-block: clamp(2rem, 7vw, 6rem);
 }
 
+/* Screenshots and cover visuals get the width of the spread */
+.case-cover__plate:has(> .plate__inner > img) .plate__inner,
+.case-cover__plate:has(.attn) .plate__inner {
+  width: min(100%, 62rem);
+}
+
 /* ---------- Body: a sticky table of contents beside the chapters ---------- */
 .case-body {
   display: grid;
@@ -193,13 +199,11 @@
 }
 
 .chapter__lead {
-  max-width: 30ch;
+  max-width: 34ch;
   margin: var(--space-6) 0 var(--space-7);
-  font-family: var(--font-display);
   font-size: var(--text-xl);
-  font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 @media (min-width: 1000px) {
@@ -267,6 +271,69 @@
   color: var(--color-text-soft);
 }
 
+/* A principle, in practice: set like a note pinned beside the design work, not a feature tile */
+.principle {
+  display: grid;
+  gap: var(--space-3) var(--space-6);
+  margin-top: var(--space-8);
+  padding: var(--space-6) 0 0;
+  border-top: 1px solid var(--color-line);
+}
+
+@media (min-width: 760px) {
+  .principle {
+    grid-template-columns: minmax(0, 0.32fr) minmax(0, 1fr);
+  }
+}
+
+.principle__note {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  line-height: 1.05;
+  color: var(--color-light-ink);
+  rotate: -2deg;
+}
+
+.principle__body {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 60ch;
+  color: var(--color-text-soft);
+}
+
+.principle__name {
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
+  font-size: var(--text-xl);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--color-light-ink);
+}
+
+.principle__try a {
+  display: inline;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  text-decoration: none;
+  background: linear-gradient(var(--color-mark), var(--color-mark)) no-repeat 0 88% / 100% 0.45em;
+  transition: background-size var(--duration-base) var(--ease-out);
+}
+
+.principle__try a:hover {
+  background-size: 100% 100%;
+}
+
+.principle__try .eyebrow {
+  margin-right: var(--space-2);
+  color: var(--color-light-ink);
+}
+
+.case-cover:focus,
+.case-demo:focus {
+  outline: none;
+}
+
 /* Engineering */
 .case-demo {
   margin-top: var(--space-8);
@@ -300,8 +367,10 @@
 
 .decision__title {
   font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
   font-size: var(--text-lg);
-  font-weight: 400;
+  font-weight: 700;
   line-height: 1.25;
 }
 
@@ -377,6 +446,8 @@
 
 .case-next__title {
   font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
   font-size: var(--text-2xl);
   line-height: 1;
 }

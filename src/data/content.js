@@ -14,7 +14,10 @@
 const PAPER_DOI = "10.1007/978-981-92-1546-1_29";
 
 export const profile = {
-  name: "Yuexin Li",
+  name: "Yuexin (Olivia) Li",
+  preferredName: "Olivia",
+  // Put the PDF at public/resume.pdf; the hero's Resume button links to it.
+  resume: "resume.pdf",
   role: "Design Engineer",
   discipline: "Full-stack · AI product UI",
   location: "San Jose, CA",
@@ -23,29 +26,62 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/yuexin-li-317401251/",
 };
 
-// The hero states a point of view, not a job title.
+// The hero's introduction. (Design principles live in the case studies that show them.)
 export const manifesto = {
   lede:
-    "I design and build AI-assisted products in code, so type, spacing, motion and system state are worked out in the prototype instead of lost in handoff.",
-  principles: [
-    {
-      title: "Clarity first",
-      body: "Complex systems earn trust when the interface explains itself. Every AI answer should show where it came from.",
-    },
-    {
-      title: "Motion with meaning",
-      body: "Animation should explain a change of state, then get out of the way.",
-    },
-    {
-      title: "Accessible by default",
-      body: "Keyboard, screen reader and reduced-motion support are part of done, not a later ticket.",
-    },
-    {
-      title: "Made by hand",
-      body: "Journaling, painting, photography and calligraphy keep my eye on rhythm, spacing and light.",
-    },
-  ],
+    "Based in San Jose, I build creative tools, 3D interfaces, and AI-powered products. I’m especially drawn to the little details that make software feel good to use.",
 };
+
+// The hero's sticker bag: what I'm good at, one sticker each. Hovering shows `label`;
+// taking a sticker out of the bag shows the rest. `preview` is a real screenshot in public/
+// ({ src, alt, caption }) or a project whose live demo stands in ({ project: "<id>" }).
+export const stickers = [
+  {
+    id: "room",
+    label: "3D & creative",
+    title: "3D & Creative Engineering",
+    body: "I built a browser-based room planner where users can arrange furniture, check clearances, and switch between 2D and 3D views.",
+    cta: { label: "Explore Room Atelier", href: "https://1233198063.github.io/room-atelier/", external: true },
+    preview: { src: "work/room-atelier-editor.jpg", alt: "Room Atelier editor showing a furnished bedroom in 3D with a layout check panel", caption: "Room Atelier, the live editor" },
+  },
+  {
+    id: "ai",
+    label: "AI products",
+    title: "AI Product Engineering",
+    body: "I build AI features people can trust: a context-aware CRM assistant, used by 6 client organizations, that knows the page you are on and answers in cards and actions to approve.",
+    cta: { label: "Explore the CRM walkthrough", href: "https://1233198063.github.io/my-portfolio/crm-walkthrough/", external: true },
+    preview: { src: "work/ai-crm-suggestions.jpg", alt: "Suggested updates from emails and calls, each quoting its source, waiting for a person to accept or dismiss", caption: "AI suggestions wait for a person · sample data" },
+  },
+  {
+    id: "code",
+    label: "Design × code",
+    title: "Design Engineering",
+    body: "I prototype in code, so type, spacing, motion and state ship the way they were designed instead of getting lost in handoff. This site is built the same way.",
+    cta: { label: "Read the case studies", href: "#work" },
+  },
+  {
+    id: "research",
+    label: "Research",
+    title: "From Research to Product",
+    body: "My M.S. visual-attention research became a platform adopted by 18 retailers, and a paper published by Springer Nature.",
+    cta: { label: "Explore the retail platform", href: "#/work/image-analysis" },
+    preview: { project: "image-analysis", caption: "Working miniature · sample data" },
+  },
+  {
+    id: "journal",
+    label: "Made by hand",
+    title: "Made by Hand",
+    body: "Journaling, painting, photography and calligraphy keep my eye on rhythm, spacing and light, and they are where most of my palettes start.",
+    cta: { label: "Visit the studio", href: "#studio" },
+  },
+  {
+    id: "safety",
+    label: "Careful AI",
+    title: "Responsible AI",
+    body: "LLM-written SQL runs behind an AST allowlist, tenant scoping and read-only access, and AI-written code passes a 120-case eval before it ships.",
+    cta: { label: "See it in the AI CRM case study", href: "#/work/ai-crm" },
+  },
+];
 
 export const navItems = [
   { id: "work", label: "Work" },
@@ -59,12 +95,12 @@ export const featuredProjects = [
   {
     id: "ai-crm",
     visual: "workspace",
-    title: "Context-Aware AI CRM",
+    title: "AI-Powered CRM",
     org: "Blackwave Services",
     period: "Feb. 2026 – Present",
     role: "Software Engineer · owned the React/TypeScript frontend and full-stack AI features",
     stack: "React, TypeScript, TanStack Query, Node.js, SSE, PostgreSQL, Playwright",
-    tagline: "An assistant that knows which page you are on.",
+    tagline: "A context-aware assistant that knows which page you are on.",
     summary:
       "A multi-tenant CRM used by 6 client organizations, where an AI assistant reads the page you are on and your browsing history, then answers with cards, dashboards or actions to approve.",
     stats: [
@@ -73,6 +109,11 @@ export const featuredProjects = [
     ],
     href: "https://1233198063.github.io/my-portfolio/crm-walkthrough/",
     linkLabel: "Interactive walkthrough · sample data",
+    cover: {
+      src: "work/ai-crm-dashboard.jpg",
+      alt: "Support overview dashboard in the CRM: suggested cards, filters, ticket metrics and a priority trend chart",
+      caption: "The support dashboard in the interactive walkthrough. Sample data.",
+    },
     problem: {
       lead: "Six client organizations, one codebase, and an assistant that has to answer about the exact record in front of you.",
       points: [
@@ -80,6 +121,11 @@ export const featuredProjects = [
         "Each client had its own fields and page layouts, and onboarding a new one took 3 weeks.",
         "Letting an LLM write SQL against shared, multi-tenant data is a prompt-injection risk by default.",
       ],
+    },
+    principle: {
+      name: "Clarity first",
+      body: "An assistant that can change data has to be readable before it is clever. It never acts on its own: each action it proposes waits for a person to approve, regenerate or cancel it.",
+      tryIt: "In the demo, pick a request, then approve or regenerate the drafted action.",
     },
     design: {
       lead: "The assistant answers in the product’s own vocabulary — cards, dashboards and actions — and a person stays in the loop for anything it proposes to do.",
@@ -142,6 +188,11 @@ export const featuredProjects = [
         "The experience had to work as well on a phone as on a desktop.",
       ],
     },
+    principle: {
+      name: "Motion with meaning",
+      body: "The animation is the explanation. When you choose a stop, the route draws itself from where you were to where you are going, so a change of position is something you see rather than a panel that swaps. Going back replays that history instead of resetting it.",
+      tryIt: "In the demo, pick a stop further along the route, then press Back.",
+    },
     design: {
       lead: "A map metaphor: roles are stops on a route, and moving along it shows what changes.",
       points: [
@@ -192,6 +243,12 @@ export const featuredProjects = [
     ],
     href: `https://doi.org/${PAPER_DOI}`,
     linkLabel: "Read the related paper",
+    // The drawn store is an illustration. To show the real thing, add photos and their
+    // attention maps: images: { before: { scene, heat }, after: { scene, heat } }.
+    cover: {
+      visual: "attention",
+      caption: "Drag to compare a display before and after, with predicted attention on top. Illustration with sample data.",
+    },
     problem: {
       lead: "Retail teams judged shelves and signage by walking the store and looking. It was slow, and hard to compare.",
       points: [
@@ -253,6 +310,11 @@ export const featuredProjects = [
     ],
     href: "https://1233198063.github.io/room-atelier/",
     linkLabel: "Open the live editor",
+    cover: {
+      src: "work/room-atelier-preview-mode.jpg",
+      alt: "Room Atelier in Preview mode: a bedroom with oak furniture, a bed, a desk and a plant, in warm light",
+      caption: "Preview mode in the live editor: the panels fall away and the light turns warm.",
+    },
     sourceHref: "https://github.com/1233198063/room-atelier",
     problem: {
       lead: "Room planners tend to be either precise and cold, or pretty and vague. I wanted one that is honest about centimetres and still feels like a home.",
@@ -260,6 +322,11 @@ export const featuredProjects = [
         "Furniture has to be the right size, and the plan has to say when something doesn’t fit.",
         "Drawing a room from scratch is tedious when a floor-plan image already exists.",
       ],
+    },
+    principle: {
+      name: "Accessible by default",
+      body: "A planner shouldn’t need a mouse. Every piece of furniture can be focused and moved with the arrow keys, each one is announced with its size, and the layout check reports problems in words and measurements, such as “Chair blocks the door swing by 30 cm”, not only as a red outline.",
+      tryIt: "In the demo, press Tab to reach a piece of furniture, then move it with the arrow keys.",
     },
     design: {
       lead: "Two modes over the same data: Edit is a precise tool, Preview is a lit room.",
@@ -396,39 +463,40 @@ export const about = {
   ],
 };
 
-// The studio: practices away from the screen. Put photos in public/studio/ and list them in
-// `images` as { src: "studio/journal-01.jpg", alt: "…", caption: "…" }. Until a practice has
-// an image, its name is set as a typographic plate instead, so nothing looks unfinished.
+// The studio, "Made by hand": real work, not a description of it.
+// To add a piece: put the photo in public/studio/ and list it in that practice's `images`,
+// e.g. images: [{ src: "studio/shatangju.jpg", alt: "Watercolour of a sugar mandarin", caption: "沙糖橘, watercolour, 2026" }].
+// Until then the practice shows an empty album slot labelled with `awaiting`.
 export const studio = {
   intro:
-    "Most of my design sense was learned off-screen: laying out a journal page, mixing a colour, waiting for light, holding a brush still long enough for one good stroke.",
+    "Most of my eye for rhythm, spacing and light was trained away from the screen. This is where that work lives.",
   practices: [
-    {
-      id: "journal",
-      zh: "手账",
-      en: "Journaling",
-      note: "A page a day on a dot grid, where I practise hierarchy and rhythm with nothing but a pen.",
-      images: [],
-    },
     {
       id: "painting",
       zh: "绘画",
       en: "Painting",
-      note: "Colour studies and sketches. Most of my palettes start here.",
+      awaiting: "沙糖橘 · a watercolour",
+      images: [],
+    },
+    {
+      id: "journal",
+      zh: "手账",
+      en: "Journaling",
+      awaiting: "a spread from my journal",
       images: [],
     },
     {
       id: "photography",
       zh: "摄影",
       en: "Photography",
-      note: "Light, framing and patience. Waiting for the moment teaches restraint.",
+      awaiting: "a photograph",
       images: [],
     },
     {
       id: "calligraphy",
       zh: "书法",
       en: "Calligraphy",
-      note: "Every stroke is one decision with no undo — a good counterweight to code.",
+      awaiting: "a piece of calligraphy",
       images: [],
     },
   ],

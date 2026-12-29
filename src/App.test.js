@@ -14,20 +14,81 @@ afterEach(() => {
 test('renders the hero heading and primary landmarks', () => {
   renderAt();
   expect(
-    screen.getByRole('heading', { level: 1, name: /complicated work/i })
+    screen.getByRole('heading', { level: 1, name: /i.m olivia/i })
   ).toBeInTheDocument();
   expect(screen.getByRole('navigation', { name: /primary/i })).toBeInTheDocument();
   expect(screen.getByRole('main')).toBeInTheDocument();
 });
 
+test('a sticker comes out of the bag with its note and preview, and goes back', () => {
+  renderAt();
+  const bag = screen.getByRole('list', { name: /things i.m good at/i });
+  const room = within(bag).getByRole('button', { name: '3D & Creative Engineering' });
+  expect(room).toHaveAttribute('aria-pressed', 'false');
+  expect(screen.getByText(/drag one out or tap/i)).toBeInTheDocument();
+
+  fireEvent.click(room);
+  expect(room).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByText(/browser-based room planner/i)).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /explore room atelier/i })).toHaveAttribute(
+    'href',
+    'https://1233198063.github.io/room-atelier/'
+  );
+  const note = document.getElementById('bag-note');
+  expect(within(note).getByRole('img', { name: /room atelier editor/i })).toBeInTheDocument();
+
+  // Picking another sticker switches; clicking it again puts it back
+  const ai = within(bag).getByRole('button', { name: 'AI Product Engineering' });
+  fireEvent.click(ai);
+  expect(room).toHaveAttribute('aria-pressed', 'false');
+  expect(ai).toHaveAttribute('aria-pressed', 'true');
+  fireEvent.click(ai);
+  expect(ai).toHaveAttribute('aria-pressed', 'false');
+
+  // Escape and Reset both put it back
+  fireEvent.click(room);
+  fireEvent.keyDown(document, { key: 'Escape' });
+  expect(room).toHaveAttribute('aria-pressed', 'false');
+  fireEvent.click(room);
+  fireEvent.click(screen.getByRole('button', { name: /reset/i }));
+  expect(room).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('the bag zip slides with the keyboard, and reopens when a sticker is taken out', () => {
+  renderAt();
+  const zip = screen.getByRole('slider', { name: /bag zip/i });
+  expect(Number(zip.getAttribute('aria-valuenow'))).toBeGreaterThan(40);
+
+  fireEvent.keyDown(zip, { key: 'Home' });
+  expect(zip).toHaveAttribute('aria-valuenow', '0');
+  expect(zip).toHaveAttribute('aria-valuetext', 'Closed');
+  fireEvent.keyDown(zip, { key: 'End' });
+  expect(zip).toHaveAttribute('aria-valuenow', '100');
+
+  fireEvent.keyDown(zip, { key: 'Home' });
+  const bag = screen.getByRole('list', { name: /things i.m good at/i });
+  fireEvent.click(within(bag).getByRole('button', { name: 'Design Engineering' }));
+  expect(Number(zip.getAttribute('aria-valuenow'))).toBeGreaterThan(40);
+
+  fireEvent.keyDown(zip, { key: 'Home' });
+  fireEvent.click(screen.getByRole('button', { name: /reset/i }));
+  expect(Number(zip.getAttribute('aria-valuenow'))).toBeGreaterThan(40);
+});
+
+test('the hero links the resume and the work', () => {
+  renderAt();
+  expect(screen.getByRole('link', { name: /view my work/i })).toHaveAttribute('href', '#work');
+  expect(screen.getByRole('link', { name: /resume/i })).toHaveAttribute('href', '/resume.pdf');
+});
+
 test('lists the four case studies in order, each linking to its page', () => {
   renderAt();
-  const work = screen.getByRole('region', { name: /designed and built/i });
+  const work = screen.getByRole('region', { name: /selected work/i });
   const links = within(work)
     .getAllByRole('heading', { level: 3 })
     .map((h) => within(h).getByRole('link'));
   expect(links.map((a) => a.textContent)).toEqual([
-    'Context-Aware AI CRM',
+    'AI-Powered CRM',
     'Interactive Career Path Map',
     'Retail Visual Analysis Platform',
     'Room Atelier',
@@ -43,7 +104,13 @@ test('home page product visuals are stills, hidden from assistive tech', () => {
 
 test('a case study is told as problem, design, engineering, impact', () => {
   renderAt('#/work/ai-crm');
-  expect(screen.getByRole('heading', { level: 1, name: 'Context-Aware AI CRM' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1, name: 'AI-Powered CRM' })).toBeInTheDocument();
+  // A real screenshot is the cover; the live demo moves into the case study
+  expect(screen.getAllByRole('img', { name: /support overview dashboard/i }).length).toBeGreaterThan(0);
+  expect(screen.getByRole('button', { name: /approve/i })).toBeInTheDocument();
+  // The design principle sits in the project that shows it
+  const principle = screen.getByRole('complementary', { name: /principle: clarity first/i });
+  expect(within(principle).getByRole('link', { name: /try it/i })).toHaveAttribute('href', '#demo');
   const chapters = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
   expect(chapters.slice(0, 4)).toEqual(['Problem', 'Design', 'Engineering', 'Impact']);
   expect(screen.getByRole('link', { name: /next case study/i })).toBeInTheDocument();
@@ -123,9 +190,11 @@ test('room atelier links the live editor and its code', () => {
 
 test('the studio shows all four practices', () => {
   renderAt();
-  const studio = screen.getByRole('region', { name: /off the screen/i });
+  const studio = screen.getByRole('region', { name: /made by hand/i });
   const names = within(studio).getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
-  expect(names).toEqual(['手账 Journaling', '绘画 Painting', '摄影 Photography', '书法 Calligraphy']);
+  expect(names).toEqual(['绘画 Painting', '手账 Journaling', '摄影 Photography', '书法 Calligraphy']);
+  // No photos yet: each practice holds its place in the album
+  expect(within(studio).getAllByText(/沙糖橘/).length).toBeGreaterThan(0);
 });
 
 test('older projects are listed in the archive, not the showcase', () => {

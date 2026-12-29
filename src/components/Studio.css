@@ -15,10 +15,10 @@
   }
 
   /* A loose, pinned-up arrangement: different widths, shapes and drops */
-  .studio__item--journal { grid-column: 1 / span 5; }
-  .studio__item--painting { grid-column: 7 / span 6; margin-top: var(--space-9); }
-  .studio__item--photography { grid-column: 2 / span 6; }
-  .studio__item--calligraphy { grid-column: 9 / span 4; margin-top: calc(var(--space-9) * -1); }
+  .studio__item--painting { grid-column: 1 / span 6; }
+  .studio__item--journal { grid-column: 8 / span 5; margin-top: var(--space-9); }
+  .studio__item--photography { grid-column: 2 / span 5; }
+  .studio__item--calligraphy { grid-column: 9 / span 4; margin-top: var(--space-7); }
 }
 
 .studio__frame {
@@ -28,14 +28,19 @@
   transition: transform var(--duration-slow) var(--ease-out), box-shadow var(--duration-slow) var(--ease-out);
 }
 
-.studio__item--journal .studio__frame { aspect-ratio: 4 / 5; rotate: -0.6deg; }
-.studio__item--painting .studio__frame { aspect-ratio: 4 / 3; rotate: 0.5deg; }
+.studio__item--painting .studio__frame { aspect-ratio: 4 / 3; rotate: -0.5deg; }
+.studio__item--journal .studio__frame { aspect-ratio: 4 / 5; rotate: 0.6deg; }
 .studio__item--photography .studio__frame { aspect-ratio: 3 / 2; rotate: 0.3deg; }
-.studio__item--calligraphy .studio__frame { aspect-ratio: 3 / 5; rotate: -0.4deg; }
+.studio__item--calligraphy .studio__frame { aspect-ratio: 3 / 4; rotate: -0.4deg; }
 
-/* Picked up: the plate straightens and lifts, as a photo does when you take it off the wall */
+.studio__frame.is-awaiting {
+  rotate: 0deg;
+  box-shadow: none;
+}
+
+/* Picked up: the photo straightens and lifts, as one does when you take it off the wall */
 @media (hover: hover) {
-  .studio__item:hover .studio__frame {
+  .studio__item:hover .studio__frame:not(.is-awaiting) {
     rotate: 0deg;
     transform: translateY(-6px);
     box-shadow: var(--shadow-lift);
@@ -87,96 +92,56 @@
   color: var(--color-text-soft);
 }
 
-/* ---------- Typographic plates ---------- */
-.studio-plate {
+/* ---------- A space held in the album ----------
+   A slightly darker patch of paper inside a pencil line, with four photo corners: where a
+   photo will be mounted. The note says what's coming. */
+.studio-slot {
   position: relative;
   display: grid;
-  place-items: center;
+  place-content: center;
+  gap: var(--space-2);
   height: 100%;
+  padding: var(--space-5);
   border-radius: inherit;
-  background-color: var(--plate-studio);
-  overflow: hidden;
+  background: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
+  text-align: center;
 }
 
-.studio-plate__zh {
-  font-family: var(--font-cjk);
-  font-size: clamp(3rem, 2rem + 4vw, 6rem);
-  font-weight: 400;
+.studio-slot::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border: 1px dashed color-mix(in srgb, var(--color-text) 22%, transparent);
+  border-radius: 2px;
+}
+
+.studio-slot__corner {
+  position: absolute;
+  width: 2.1rem;
+  height: 2.1rem;
+  background: color-mix(in srgb, var(--color-text) 12%, var(--color-surface));
+}
+
+.studio-slot__corner--tl { top: 7%; left: 7%; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.studio-slot__corner--tr { top: 7%; right: 7%; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.studio-slot__corner--bl { bottom: 7%; left: 7%; clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.studio-slot__corner--br { bottom: 7%; right: 7%; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+
+.studio-slot__note {
+  position: relative;
+  max-width: 16ch;
+  font-family: var(--font-hand);
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem);
+  line-height: 1.05;
+  color: var(--color-text-soft);
+  rotate: -2deg;
+}
+
+.studio-slot__soon {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
   letter-spacing: 0.08em;
-  color: var(--color-text);
-}
-
-.studio-plate--journal {
-  background-color: var(--color-bg);
-  background-image: radial-gradient(var(--color-line-strong) 1px, transparent 1.2px);
-  background-size: 18px 18px;
-}
-
-.studio-plate--painting {
-  background-color: var(--plate-analysis);
-}
-
-.studio-plate__swatches {
-  position: absolute;
-  left: 8%;
-  bottom: 10%;
-  display: flex;
-  gap: 8px;
-}
-
-.studio-plate__swatches i {
-  width: 2.2rem;
-  height: 2.2rem;
-  border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
-  opacity: 0.85;
-}
-
-.studio-plate__swatches i:nth-child(1) { background: var(--color-light); }
-.studio-plate__swatches i:nth-child(2) { background: var(--swatch-ink); }
-.studio-plate__swatches i:nth-child(3) { background: var(--color-mark); }
-.studio-plate__swatches i:nth-child(4) { background: var(--swatch-rose); }
-
-.studio-plate--photography {
-  background-color: var(--plate-crm);
-}
-
-/* Viewfinder corners */
-.studio-plate__finder {
-  position: absolute;
-  inset: 12%;
-  background:
-    linear-gradient(var(--color-text), var(--color-text)) 0 0 / 18px 1px,
-    linear-gradient(var(--color-text), var(--color-text)) 0 0 / 1px 18px,
-    linear-gradient(var(--color-text), var(--color-text)) 100% 0 / 18px 1px,
-    linear-gradient(var(--color-text), var(--color-text)) 100% 0 / 1px 18px,
-    linear-gradient(var(--color-text), var(--color-text)) 0 100% / 18px 1px,
-    linear-gradient(var(--color-text), var(--color-text)) 0 100% / 1px 18px,
-    linear-gradient(var(--color-text), var(--color-text)) 100% 100% / 18px 1px,
-    linear-gradient(var(--color-text), var(--color-text)) 100% 100% / 1px 18px;
-  background-repeat: no-repeat;
-  opacity: 0.55;
-}
-
-/* Calligraphy: set vertically, as on a hanging scroll, with a seal below */
-.studio-plate--calligraphy {
-  align-content: center;
-  gap: var(--space-5);
-  background-color: var(--color-bg);
-}
-
-.studio-plate--calligraphy .studio-plate__zh {
-  writing-mode: vertical-rl;
-  letter-spacing: 0.3em;
-}
-
-.studio-plate__seal {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 3px;
-  background: var(--color-seal);
-  color: var(--color-on-seal);
-  font-family: var(--font-cjk);
-  font-size: 1.05rem;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
 }

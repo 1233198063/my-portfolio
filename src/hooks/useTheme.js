@@ -3,7 +3,7 @@ import { flushSync } from "react-dom";
 import usePrefersReducedMotion from "./usePrefersReducedMotion";
 
 const STORAGE_KEY = "theme";
-const THEME_COLOR = { dark: "#111113", light: "#f4f4f1" };
+const THEME_COLOR = { dark: "#131013", light: "#f3f1f0" };
 
 // The theme lives on <html data-theme>, set before first paint by the inline script in
 // public/index.html. Light (paper) is the default; dark is opt-in and remembered.

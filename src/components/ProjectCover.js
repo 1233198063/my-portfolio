@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
 import ProjectVisual from "./ProjectVisuals";
+import AttentionCompare from "./AttentionCompare";
 
 const asset = (src) => `${process.env.PUBLIC_URL}/${src}`;
 
-// The product visual for a project: a real screenshot once `cover.src` is set in content.js,
-// otherwise the project's demo. `live` makes the demo usable; without it the demo is a still
-// product shot, inert and hidden from assistive tech so the card stays a single link.
+// The product visual for a project: a real screenshot (`cover.src`), a purpose-built cover
+// visual (`cover.visual`), or else the project's demo. `live` makes it usable; without it the
+// visual is a still, inert and hidden from assistive tech so the card stays a single link.
 export default function ProjectCover({ project, live = false }) {
   const ref = useRef(null);
 
@@ -16,10 +17,16 @@ export default function ProjectCover({ project, live = false }) {
   if (project.cover?.src) {
     return <img src={asset(project.cover.src)} alt={project.cover.alt ?? ""} loading="lazy" />;
   }
-  if (live) return <ProjectVisual name={project.visual} />;
+  const visual =
+    project.cover?.visual === "attention" ? (
+      <AttentionCompare images={project.cover.images} interactive={live} />
+    ) : (
+      <ProjectVisual name={project.visual} />
+    );
+  if (live) return visual;
   return (
     <div ref={ref} className="cover-still" aria-hidden="true">
-      <ProjectVisual name={project.visual} />
+      {visual}
     </div>
   );
 }

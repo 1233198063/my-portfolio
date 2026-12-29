@@ -37,6 +37,28 @@ function Chapter({ index, id, title, lead, children }) {
   );
 }
 
+// A design principle, shown where it was applied, with a way to check it in the demo above
+function Principle({ principle }) {
+  if (!principle) return null;
+  return (
+    <Reveal as="aside" className="principle" aria-label={`Principle: ${principle.name}`}>
+      <p className="principle__note" aria-hidden="true">a principle, in practice</p>
+      <div className="principle__body">
+        <p className="principle__name">{principle.name}</p>
+        <p>{principle.body}</p>
+        {principle.tryIt && (
+          <p className="principle__try">
+            <a href="#demo" onClick={jumpTo("demo")}>
+              <span className="eyebrow">Try it</span> {principle.tryIt}{" "}
+              <span className="button__arrow" aria-hidden="true">↑</span>
+            </a>
+          </p>
+        )}
+      </div>
+    </Reveal>
+  );
+}
+
 function ExternalLinks({ project }) {
   const links = [
     project.href && { href: project.href, label: project.linkLabel },
@@ -59,8 +81,9 @@ export default function CaseStudy({ project }) {
   const next = featuredProjects[(index + 1) % featuredProjects.length];
   const active = useActiveSection(CHAPTER_IDS, project.id);
   const number = String(index + 1).padStart(2, "0");
-  // With a real screenshot as the cover, the live demo moves into Engineering, so it appears once.
-  const hasScreenshot = Boolean(project.cover?.src);
+  // With its own cover (a screenshot or a cover visual), the project's live demo moves into
+  // Engineering, so it appears once.
+  const hasScreenshot = Boolean(project.cover);
   const { problem, design, engineering, impact } = project;
 
   return (
@@ -96,10 +119,8 @@ export default function CaseStudy({ project }) {
         </dl>
       </header>
 
-      <figure className="container case-cover">
+      <figure id={hasScreenshot ? undefined : "demo"} className="container case-cover" tabIndex={-1}>
         <div className={`plate plate--${project.id} case-cover__plate`}>
-          <span className="tape tape--tl" aria-hidden="true" />
-          <span className="tape tape--tr" aria-hidden="true" />
           <div className="plate__inner">
             <ProjectCover project={project} live />
           </div>
@@ -149,6 +170,7 @@ export default function CaseStudy({ project }) {
                 </Reveal>
               ))}
             </ol>
+            <Principle principle={project.principle} />
           </Chapter>
 
           <Chapter index={2} id="engineering" title="Engineering" lead={engineering.lead}>
@@ -157,7 +179,7 @@ export default function CaseStudy({ project }) {
             </Reveal>
 
             {hasScreenshot && (
-              <figure className="case-demo">
+              <figure id="demo" className="case-demo" tabIndex={-1}>
                 <div className={`plate plate--${project.id}`}>
                   <div className="plate__inner">
                     <ProjectVisual name={project.visual} />

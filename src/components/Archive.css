@@ -45,6 +45,8 @@
 
 .archive__name {
   font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
   font-size: var(--text-lg);
 }
 

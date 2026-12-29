@@ -63,6 +63,23 @@
   transition: transform var(--duration-slow) var(--ease-out);
 }
 
+/* A real screenshot or a cover visual gets more of the plate than a drawn demo */
+.work-card__plate:has(> .plate__inner > img),
+.work-card__plate:has(.attn) {
+  padding: clamp(1rem, 3.2vw, 2.75rem);
+}
+
+.work-card__plate:has(> .plate__inner > img) .plate__inner,
+.work-card__plate:has(.attn) .plate__inner {
+  width: 100%;
+}
+
+@media (hover: hover) {
+  .work-card:hover .plate__inner > img {
+    box-shadow: 0 44px 70px -36px rgba(40, 25, 10, 0.4), 0 2px 6px -2px rgba(40, 25, 10, 0.1);
+  }
+}
+
 .cover-still {
   pointer-events: none;
   user-select: none;
@@ -93,7 +110,7 @@
 }
 
 .work-card--wide .work-card__title {
-  font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem);
+  font-size: clamp(1.75rem, 1.25rem + 1.4vw, 2.6rem);
 }
 
 .work-card__link {
@@ -191,6 +208,8 @@
 
 .stat__value {
   font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
   font-size: clamp(2.5rem, 1.6rem + 2.6vw, 4rem);
   line-height: 1;
   white-space: nowrap;

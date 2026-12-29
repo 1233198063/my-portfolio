@@ -4,19 +4,17 @@ import "./Studio.css";
 
 const asset = (src) => `${process.env.PUBLIC_URL}/${src}`;
 
-// Until a practice has photos, its name is set as a typographic plate, each with one small
-// detail of the craft: a dot grid, paint swatches, a viewfinder, a seal.
-function TypePlate({ practice }) {
+// A space held in the album for a piece that's still being made or photographed: photo
+// corners, a pencilled note of what goes here. It's replaced as soon as `images` has a photo.
+function AwaitingSlot({ practice }) {
   return (
-    <div className={`studio-plate studio-plate--${practice.id}`} aria-hidden="true">
-      {practice.id === "painting" && (
-        <span className="studio-plate__swatches">
-          <i /><i /><i /><i />
-        </span>
-      )}
-      {practice.id === "photography" && <span className="studio-plate__finder" />}
-      <span className="studio-plate__zh">{practice.zh}</span>
-      {practice.id === "calligraphy" && <span className="studio-plate__seal">印</span>}
+    <div className="studio-slot" aria-hidden="true">
+      <span className="studio-slot__corner studio-slot__corner--tl" />
+      <span className="studio-slot__corner studio-slot__corner--tr" />
+      <span className="studio-slot__corner studio-slot__corner--bl" />
+      <span className="studio-slot__corner studio-slot__corner--br" />
+      <p className="studio-slot__note">{practice.awaiting}</p>
+      <p className="studio-slot__soon">coming soon</p>
     </div>
   );
 }
@@ -26,12 +24,14 @@ function Practice({ practice, index }) {
   return (
     <Reveal as="li" className={`studio__item studio__item--${practice.id}`} delay={(index % 2) * 120}>
       <figure>
-        <div className="studio__frame">
-          <span className="tape tape--top" aria-hidden="true" />
+        <div className={`studio__frame${first ? "" : " is-awaiting"}`}>
           {first ? (
-            <img src={asset(first.src)} alt={first.alt ?? ""} loading="lazy" />
+            <>
+              <span className="tape tape--top" aria-hidden="true" />
+              <img src={asset(first.src)} alt={first.alt ?? ""} loading="lazy" />
+            </>
           ) : (
-            <TypePlate practice={practice} />
+            <AwaitingSlot practice={practice} />
           )}
         </div>
         {more.length > 0 && (
@@ -47,7 +47,8 @@ function Practice({ practice, index }) {
           <h3 className="studio__name">
             <span lang="zh-Hans" className="studio__zh">{practice.zh}</span> {practice.en}
           </h3>
-          <p>{first?.caption ?? practice.note}</p>
+          {first?.caption && <p>{first.caption}</p>}
+          {!first && <p className="sr-only">Coming soon: {practice.awaiting}</p>}
         </figcaption>
       </figure>
     </Reveal>
@@ -61,10 +62,9 @@ export default function Studio() {
         <Reveal className="section-head">
           <div className="section-head__rule">
             <span className="eyebrow">03</span>
-            <span className="eyebrow">Studio</span>
             <span className="eyebrow" lang="zh-Hans">手账 · 绘画 · 摄影 · 书法</span>
           </div>
-          <h2 id="studio-title">Off the <em>screen</em></h2>
+          <h2 id="studio-title">Made by hand</h2>
           <p className="section-head__lede">{studio.intro}</p>
         </Reveal>
 

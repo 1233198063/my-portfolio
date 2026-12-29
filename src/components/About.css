@@ -19,10 +19,12 @@
 }
 
 .about__statement {
+  font-family: var(--font-body);
+  font-stretch: normal;
   font-size: var(--text-xl);
   font-weight: 400;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
 .about__side {
@@ -45,6 +47,8 @@
 
 .about__title {
   font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
   font-size: var(--text-lg);
   line-height: 1.25;
   color: var(--color-text);

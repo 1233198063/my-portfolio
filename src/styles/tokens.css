@@ -2,57 +2,77 @@
   Design tokens — the single source of truth for color, type, space and motion.
   Components must consume these variables and never hard-code values.
 
-  "Studio notebook": neutral paper and ink, one cobalt accent (a blue ballpoint, a Klein
-  blue print), and a citron highlighter for the few marks made by hand. Each project gets
-  its own pale print colour as a plate. Light is the default; [data-theme="dark"] is the
-  same notebook at night. Color names are semantic, and kept from the earlier theme, so
-  the interactive demos re-skin without changes ("light" is the accent).
+  "Studio notebook": neutral paper and ink, one plum accent (ink in a fountain pen), and a
+  pale pink highlighter for the few marks made by hand. Each project gets its own pale print
+  colour as a plate. Light is the default; [data-theme="dark"] is the same notebook at night.
+  Color names are semantic, and kept from the earlier theme, so the interactive demos
+  re-skin without changes ("light" is the accent).
 */
 :root,
 :root[data-theme="light"] {
   color-scheme: light;
 
   /* Ground and surfaces */
-  --color-bg: #f4f4f1; /* neutral paper */
+  --color-bg: #f3f1f0; /* paper */
   --color-surface: #ffffff;
-  --color-surface-2: #e9e9e4;
-  --color-line: rgba(17, 17, 22, 0.12);
-  --color-line-strong: rgba(17, 17, 22, 0.26);
+  --color-surface-2: #e9e6e5;
+  --color-line: rgba(20, 17, 20, 0.12);
+  --color-line-strong: rgba(20, 17, 20, 0.26);
 
   /* Text (contrast measured on --color-bg) */
-  --color-text: #111116; /* 17:1 */
-  --color-text-soft: #4a4a4e; /* 8.0:1 */
-  --color-text-faint: #67676a; /* 5.1:1, small meta only */
+  --color-text: #141114; /* 17:1 */
+  --color-text-soft: #4d474d; /* 8.2:1 */
+  --color-text-faint: #6b646b; /* 5.3:1, small meta only */
 
-  /* Accent: cobalt */
-  --color-light: #2338d1; /* fills, strokes, pen ink */
-  --color-light-ink: #2338d1; /* accent as text, 7.4:1 */
-  --color-light-wash: rgba(35, 56, 209, 0.07);
-  --color-on-light: #ffffff; /* 8.2:1 */
-  --glow: rgba(35, 56, 209, 0.08); /* a whisper; never a neon halo */
+  /* Accent: plum, the personal brand colour */
+  --color-light: #763c94; /* fills, strokes, pen ink */
+  --color-light-ink: #763c94; /* accent as text, 6.6:1 */
+  --color-light-wash: rgba(118, 60, 148, 0.07);
+  --color-on-light: #ffffff; /* 7.4:1 */
+  --glow: rgba(118, 60, 148, 0.08); /* a whisper; never a neon halo */
 
   /* Highlighter, for hand-made marks only (never behind long text) */
-  --color-mark: #e2ee4a;
+  --color-mark: #f2c6d9;
 
   /* Counterpoint: deep green, for "done" states in the demos */
   --color-deep: #1f5e4a;
   --color-deep-ink: #1f5e4a; /* 7.0:1 */
   --color-deep-wash: rgba(31, 94, 74, 0.08);
-  --color-focal: #2338d1;
+  --color-focal: #763c94;
   --color-seal: #c8321f; /* the calligraphy seal: the one red on the page */
   --color-on-seal: #ffffff;
 
-  /* Plates: pale print colours the product visuals sit on, one per project */
-  --plate-crm: #dfe4f6; /* cobalt tint */
-  --plate-map: #ebeec6; /* citron */
-  --plate-analysis: #f1dcd6; /* rose */
-  --plate-room: #dbe5db; /* sage */
-  --plate-studio: #e9e9e4;
-  --swatch-rose: #e08a78; /* paint swatches on the studio plate */
-  --swatch-ink: #1d1d22;
+  /* Plates: each project's own backdrop (see .plate--* in base.css) */
+  --plate-crm: #1c1c1f; /* monochrome: the dashboard is the colour */
+  --plate-map: #fbfaf8; /* a clean map sheet */
+  --plate-analysis: #e7e3dd; /* quiet neutral, so the heatmap carries the colour */
+  --plate-room: #ecd5b0; /* warm oak in late light */
+  --room-light: rgba(255, 246, 228, 0.9);
+  --plate-studio: #ebe7e6;
 
-  --shadow-lift: 0 30px 60px -32px rgba(20, 20, 40, 0.3), 0 2px 6px -2px rgba(20, 20, 40, 0.08);
-  --shadow-soft: 0 12px 28px -18px rgba(20, 20, 40, 0.3);
+  /* The retail illustration (shared by both themes) */
+  --attn-wall: #efe7da;
+  --attn-floor: #d8c9b0;
+  --attn-shelf-back: #e4d6bf;
+  --attn-poster-dull: #a99d8f;
+  --swatch-rose: #d98aa6; /* paint swatches on the studio plate */
+
+  /* Stickers in the hero bag: soft, flat fills with no outlines (shared by both themes) */
+  --st-plum: #7c3f98;
+  --st-lilac: #c3a3ef;
+  --st-pink: #f797bb;
+  --st-rose: #e86d98;
+  --st-butter: #f9d564;
+  --st-sage: #90c487;
+  --st-sage-deep: #6fa967;
+  --st-mint: #a5e0c8;
+  --st-cream: #fff6e6;
+  --st-ink: #3a2e40;
+  --st-edge: #ffffff; /* the die-cut border */
+  --swatch-ink: #1d191d;
+
+  --shadow-lift: 0 30px 60px -32px rgba(40, 20, 40, 0.3), 0 2px 6px -2px rgba(40, 20, 40, 0.08);
+  --shadow-soft: 0 12px 28px -18px rgba(40, 20, 40, 0.3);
 
   /* Room planner demo, Preview mode: a warm-oak room in late light (shared by both themes) */
   --room-floor: #a07a52;
@@ -71,45 +91,48 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  --color-bg: #111113;
-  --color-surface: #1a1a1d;
-  --color-surface-2: #242428;
-  --color-line: rgba(237, 237, 234, 0.12);
-  --color-line-strong: rgba(237, 237, 234, 0.24);
+  --color-bg: #131013;
+  --color-surface: #1c181c;
+  --color-surface-2: #262126;
+  --color-line: rgba(239, 233, 238, 0.12);
+  --color-line-strong: rgba(239, 233, 238, 0.24);
 
-  --color-text: #ededea; /* 16:1 */
-  --color-text-soft: #a9a9ad; /* 8.0:1 */
-  --color-text-faint: #86868b; /* 5.2:1 */
+  --color-text: #efe9ee; /* 16:1 */
+  --color-text-soft: #b0a8af; /* 8.3:1 */
+  --color-text-faint: #8c848b; /* 5.2:1 */
 
-  --color-light: #8f9bff;
-  --color-light-ink: #8f9bff; /* 7.4:1 */
-  --color-light-wash: rgba(143, 155, 255, 0.1);
-  --color-on-light: #111113; /* 7.4:1 */
-  --glow: rgba(143, 155, 255, 0.1);
+  --color-light: #d0a8e4; /* lavender: plum ink read at night */
+  --color-light-ink: #d0a8e4; /* 9.6:1 */
+  --color-light-wash: rgba(201, 162, 220, 0.1);
+  --color-on-light: #131013; /* 9.1:1 */
+  --glow: rgba(201, 162, 220, 0.1);
 
-  --color-mark: rgba(226, 238, 74, 0.32);
+  --color-mark: rgba(242, 198, 217, 0.3);
 
   --color-deep: #1f5e4a;
   --color-deep-ink: #8cc7b2; /* 9.6:1 */
   --color-deep-wash: rgba(140, 199, 178, 0.08);
-  --color-focal: #8f9bff;
+  --color-focal: #c9a2dc;
   --color-seal: #d9503c;
 
-  --plate-crm: #191d2c;
-  --plate-map: #1e2015;
-  --plate-analysis: #261c1a;
-  --plate-room: #172019;
-  --plate-studio: #1c1c1f;
-  --swatch-ink: #ededea;
+  --plate-crm: #232326;
+  --plate-map: #1c1a1c;
+  --plate-analysis: #221f1d;
+  --plate-room: #3a2c1e;
+  --room-light: rgba(255, 220, 170, 0.18);
+  --plate-studio: #1e1a1e;
+  --swatch-ink: #efe9ee;
 
   --shadow-lift: 0 30px 60px -30px rgba(0, 0, 0, 0.75), 0 2px 6px -2px rgba(0, 0, 0, 0.4);
   --shadow-soft: 0 12px 28px -18px rgba(0, 0, 0, 0.6);
 }
 
 :root {
-  /* Type: a characterful grotesque for display, a serif italic for the odd accent word,
+  /* Type: a heavy, expanded grotesque for display, a serif italic for the odd accent word,
      a crisp sans for reading, a CJK serif for Chinese labels and a hand for annotations */
-  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --display-stretch: 112%; /* a little wide: flat and steady, without shouting */
+  --display-weight: 700;
   --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --font-body: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -120,9 +143,9 @@
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
   --text-lg: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
-  --text-xl: clamp(1.75rem, 1.35rem + 1.6vw, 2.6rem);
-  --text-2xl: clamp(2.5rem, 1.6rem + 3.6vw, 4.75rem);
-  --text-hero: clamp(2.75rem, 1rem + 6.6vw, 8.25rem);
+  --text-xl: clamp(1.45rem, 1.15rem + 1.2vw, 2.15rem);
+  --text-2xl: clamp(2rem, 1.3rem + 2.9vw, 3.9rem);
+  --text-hero: clamp(2.1rem, 0.5rem + 5.2vw, 5.4rem); /* expanded letters: "Interfaces that make" fits one line */
 
   /* Space (4px base). Sections breathe; content inside them is tight */
   --space-1: 0.25rem;

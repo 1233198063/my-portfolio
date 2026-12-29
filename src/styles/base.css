@@ -66,10 +66,10 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 500;
-  font-optical-sizing: auto;
+  font-stretch: var(--display-stretch);
+  font-weight: var(--display-weight);
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -79,9 +79,15 @@ h2 em,
 h3 em,
 .serif-italic {
   font-family: var(--font-serif);
+  font-stretch: normal;
   font-style: italic;
   font-weight: 400;
+  font-size: 1.12em; /* a light serif reads small beside a heavy expanded face */
   letter-spacing: -0.01em;
+}
+
+h1 {
+  font-weight: 700;
 }
 
 p {
@@ -237,6 +243,17 @@ p {
   transform: translateX(4px);
 }
 
+/* Arrows lean the way they point */
+.button:hover .button__arrow--down {
+  transform: translate(2px, 3px);
+}
+
+.button:hover .button__arrow--out,
+.link-arrow:hover .button__arrow--out,
+.link-arrow:focus-visible .button__arrow--out {
+  transform: translate(3px, -3px);
+}
+
 /* Underline that draws in from the left: tells you this is a link before you click */
 .link,
 .link-arrow {
@@ -295,9 +312,24 @@ p {
 }
 
 .plate--ai-crm { --plate: var(--plate-crm); }
-.plate--career-map { --plate: var(--plate-map); }
 .plate--image-analysis { --plate: var(--plate-analysis); }
-.plate--room-atelier { --plate: var(--plate-room); }
+
+/* Room Atelier: warm light falling across oak, from the upper left */
+.plate--room-atelier {
+  --plate: var(--plate-room);
+  background-image: radial-gradient(ellipse 70% 80% at 12% 0%, var(--room-light), transparent 65%),
+    linear-gradient(160deg, transparent 40%, rgba(120, 72, 30, 0.14));
+}
+
+/* Career Path Map: a clean sheet with a faint map grid */
+.plate--career-map {
+  --plate: var(--plate-map);
+  background-image: linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: -1px -1px;
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
 
 .plate__inner {
   width: min(100%, 44rem);
