@@ -16,7 +16,7 @@ export default function Archive() {
           <p className="eyebrow">Archive</p>
           <h2 id="archive-title" className="archive__title">Earlier experiments</h2>
         </Reveal>
-        <Reveal as="ul" className="archive__list" delay={80}>
+        <ul className="archive__list">
           {archive.map((item) => (
             <li key={item.href}>
               <a href={item.href} target="_blank" rel="noopener noreferrer">
@@ -26,7 +26,7 @@ export default function Archive() {
               </a>
             </li>
           ))}
-        </Reveal>
+        </ul>
       </div>
     </section>
   );

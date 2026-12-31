@@ -22,6 +22,17 @@
   .job__body { grid-column: 5 / -1; }
 }
 
+/* The year, large and quiet: the column's rhythm, read before the dates under it */
+.job__year {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-xl);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--color-text-faint);
+}
+
 .job__period,
 .job__location {
   font-family: var(--font-mono);
@@ -40,7 +51,7 @@
 .job__role {
   margin-top: var(--space-2);
   font-size: var(--text-sm);
-  color: var(--color-light-ink);
+  color: var(--color-text-soft); /* not a link: plum is kept for what can be pressed */
 }
 
 .job__summary {

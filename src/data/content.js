@@ -21,6 +21,9 @@ export const profile = {
   role: "Design Engineer",
   discipline: "Full-stack · AI product UI",
   location: "San Jose, CA",
+  timeZone: "America/Los_Angeles", // the contact section shows the local time here
+  // Pencilled in the hero's corner: what's on the desk right now. Change it whenever it does.
+  now: "painting 沙糖橘",
   email: "yuexinli1203@gmail.com",
   github: "https://github.com/1233198063",
   linkedin: "https://www.linkedin.com/in/yuexin-li-317401251/",
@@ -94,6 +97,7 @@ export const navItems = [
 export const featuredProjects = [
   {
     id: "ai-crm",
+    sticker: "ai", // the bag sticker that stands for it (see Sticker.js)
     visual: "workspace",
     title: "AI-Powered CRM",
     org: "Blackwave Services",
@@ -171,6 +175,7 @@ export const featuredProjects = [
   {
     id: "career-map",
     visual: "map",
+    sticker: "map",
     title: "Interactive Career Path Map",
     org: "Talentix Solutions Inc.",
     period: "Nov. 2025 – Jan. 2026",
@@ -181,6 +186,10 @@ export const featuredProjects = [
       "Built for an AI-powered clinician career platform: an interactive map that helps people explore career paths, spot skill gaps and get personalized next steps.",
     stats: [],
     href: null,
+    cover: {
+      visual: "career-path",
+      caption: "From one role, three kinds of move: step up, move across or switch track. The highlighted route climbs to a director role. Redrawn from the product's design.",
+    },
     problem: {
       lead: "Career options are a web of connected roles, and a flat list hides how one role leads to the next.",
       points: [
@@ -229,6 +238,7 @@ export const featuredProjects = [
   {
     id: "image-analysis",
     visual: "analysis",
+    sticker: "research",
     title: "Retail Visual Analysis Platform",
     org: "SiriusMindShare",
     period: "Feb. 2025 – Feb. 2026",
@@ -295,6 +305,7 @@ export const featuredProjects = [
   },
   {
     id: "room-atelier",
+    sticker: "room",
     visual: "room",
     title: "Room Atelier",
     org: "Personal project",
@@ -466,7 +477,7 @@ export const about = {
 // The studio, "Made by hand": real work, not a description of it.
 // To add a piece: put the photo in public/studio/ and list it in that practice's `images`,
 // e.g. images: [{ src: "studio/shatangju.jpg", alt: "Watercolour of a sugar mandarin", caption: "沙糖橘, watercolour, 2026" }].
-// Until then the practice shows an empty album slot labelled with `awaiting`.
+// Until then the practice is listed in a one-line preview, with `awaiting` saying what's coming.
 export const studio = {
   intro:
     "Most of my eye for rhythm, spacing and light was trained away from the screen. This is where that work lives.",

@@ -1,11 +1,12 @@
 import { featuredProjects } from "../data/content";
-import { caseHref } from "../hooks/useHashRoute";
+import { caseHref, coverTransition } from "../hooks/useHashRoute";
 import useActiveSection from "../hooks/useActiveSection";
 import Architecture from "./Architecture";
 import ProjectCover from "./ProjectCover";
 import ProjectVisual from "./ProjectVisuals";
 import Reveal from "./Reveal";
 import Stats from "./Stats";
+import Sticker from "./Sticker";
 import "./CaseStudy.css";
 
 const CHAPTERS = [
@@ -31,7 +32,7 @@ function Chapter({ index, id, title, lead, children }) {
         <span className="chapter__num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
         <h2 id={`${id}-title`} className="chapter__title">{title}</h2>
       </Reveal>
-      <Reveal as="p" className="chapter__lead">{lead}</Reveal>
+      <p className="chapter__lead">{lead}</p>
       {children}
     </section>
   );
@@ -97,6 +98,8 @@ export default function CaseStudy({ project }) {
           <span className="eyebrow">{project.org}</span>
         </div>
         <div className="case-hero__grid">
+          {/* The bag's sticker for this project, pressed on as the chapter badge */}
+          <Sticker id={project.sticker} tilt={-8} className="case-hero__sticker" />
           <h1 id="case-title" className="case-hero__title">{project.title}</h1>
           <div className="case-hero__intro">
             <p className="case-hero__tagline">{project.tagline}</p>
@@ -120,7 +123,7 @@ export default function CaseStudy({ project }) {
       </header>
 
       <figure id={hasScreenshot ? undefined : "demo"} className="container case-cover" tabIndex={-1}>
-        <div className={`plate plate--${project.id} case-cover__plate`}>
+        <div className={`plate plate--${project.id} case-cover__plate`} style={coverTransition(project.id)}>
           <div className="plate__inner">
             <ProjectCover project={project} live />
           </div>
@@ -156,18 +159,18 @@ export default function CaseStudy({ project }) {
           <Chapter index={0} id="problem" title="Problem" lead={problem.lead}>
             <ul className="problem-points">
               {problem.points.map((point) => (
-                <Reveal as="li" key={point}>{point}</Reveal>
+                <li key={point}>{point}</li>
               ))}
             </ul>
           </Chapter>
 
           <Chapter index={1} id="design" title="Design" lead={design.lead}>
             <ol className="design-points">
-              {design.points.map((point, i) => (
-                <Reveal as="li" key={point.title} delay={i * 80}>
+              {design.points.map((point) => (
+                <li key={point.title}>
                   <h3>{point.title}</h3>
                   <p>{point.body}</p>
-                </Reveal>
+                </li>
               ))}
             </ol>
             <Principle principle={project.principle} />
@@ -195,14 +198,14 @@ export default function CaseStudy({ project }) {
             <h3 className="decisions__title">Key decisions</h3>
             <ol className="decisions">
               {engineering.decisions.map((item, i) => (
-                <Reveal as="li" key={item.title} className="decision">
+                <li key={item.title} className="decision">
                   <span className="decision__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                   <h4 className="decision__title">{item.title}</h4>
                   <p className="decision__context">{item.context}</p>
                   <p className="decision__result">
                     <span className="eyebrow">Result</span> {item.result}
                   </p>
-                </Reveal>
+                </li>
               ))}
             </ol>
           </Chapter>
@@ -211,7 +214,7 @@ export default function CaseStudy({ project }) {
             <Stats items={impact.stats} className="stats--impact" />
             <ul className="impact-outcomes">
               {impact.outcomes.map((item) => (
-                <Reveal as="li" key={item}>{item}</Reveal>
+                <li key={item}>{item}</li>
               ))}
             </ul>
             <ExternalLinks project={project} />

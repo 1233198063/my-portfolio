@@ -1,0 +1,105 @@
+/* Career Path Map cover. Sizes here are SVG user units in the 620 × 410 sheet: they scale with
+   the picture, not the type scale (15 units ≈ 13px on the home card). The three kinds of move
+   take sticker colours: sage steps up, lilac moves across, butter switches track */
+.cpath {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.cpath__alternatives path {
+  fill: none;
+  stroke: var(--color-line-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+
+.cpath__ghost {
+  fill: var(--plate-map);
+  stroke-width: 2.5;
+  opacity: 0.5;
+}
+
+.cpath__route-glow {
+  fill: none;
+  stroke: var(--st-sage);
+  stroke-width: 12;
+  stroke-linecap: round;
+  opacity: 0.28;
+}
+
+.cpath__route {
+  fill: none;
+  stroke: var(--st-sage-deep);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Kinds of move */
+.cpath__node--up { --kind: var(--st-sage-deep); --kind-mark: var(--st-edge); }
+.cpath__node--lateral { --kind: var(--st-lilac); --kind-mark: var(--st-edge); }
+.cpath__node--switch { --kind: var(--st-butter); --kind-mark: var(--st-ink); }
+
+.cpath__ghost.cpath__node--up,
+.cpath__ghost.cpath__node--lateral,
+.cpath__ghost.cpath__node--switch {
+  stroke: var(--kind);
+}
+
+.cpath__ring {
+  fill: var(--plate-map);
+  stroke: var(--kind);
+  stroke-width: 3;
+}
+
+.cpath__disc {
+  fill: var(--kind);
+}
+
+.cpath__node.is-on-route .cpath__ring {
+  fill: var(--kind);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--st-sage) 70%, transparent));
+}
+
+.cpath__node.is-on-route .cpath__disc {
+  stroke: var(--st-edge);
+  stroke-width: 2;
+}
+
+.cpath__mark path {
+  fill: none;
+  stroke: var(--kind-mark);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cpath__label {
+  font-family: var(--font-body);
+  font-size: 15px;
+  fill: var(--color-text-soft);
+}
+
+.cpath__node.is-on-route .cpath__label,
+.cpath__label.is-strong {
+  font-weight: 600;
+  fill: var(--color-text);
+}
+
+.cpath__here {
+  font-family: var(--font-hand);
+  font-size: 17px;
+  fill: var(--color-light-ink);
+}
+
+.cpath__you-ground {
+  fill: var(--color-surface);
+  stroke: var(--color-line-strong);
+  stroke-width: 1.5;
+}
+
+.cpath__you-figure {
+  fill: var(--st-plum);
+}

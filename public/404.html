@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found · Yuexin (Olivia) Li</title>
+    <link rel="icon" href="/my-portfolio/favicon.svg" type="image/svg+xml" />
+    <!-- GitHub Pages serves this for any unknown path. It stands alone (no app bundle), so the
+         colours are copied from src/styles/tokens.css; keep them in step -->
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f3f1f0;
+        --text: #141114;
+        --soft: #4d474d;
+        --line: rgba(20, 17, 20, 0.26);
+        --accent: #763c94;
+        --on-accent: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131013;
+          --text: #efe9ee;
+          --soft: #b0a8af;
+          --line: rgba(239, 233, 238, 0.24);
+          --accent: #d0a8e4;
+          --on-accent: #131013;
+        }
+      }
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 1rem;
+        background: var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      main { display: grid; justify-items: start; gap: 1.5rem; max-width: 34rem; }
+      .stage { position: relative; width: 10rem; height: 8rem; }
+      .outline {
+        position: absolute; top: 0; left: 0; width: 4.5rem; height: 4.5rem;
+        border: 1.5px dashed var(--line); border-radius: 8px; rotate: -4deg;
+      }
+      .sticker {
+        position: absolute; right: 0; bottom: 0; width: 5rem; height: 5rem; rotate: -158deg;
+        filter: drop-shadow(1.2px 0 0 #fff) drop-shadow(-1.2px 0 0 #fff) drop-shadow(0 1.2px 0 #fff)
+          drop-shadow(0 -1.2px 0 #fff) drop-shadow(0 1.5px 2px rgba(40, 20, 40, 0.18));
+      }
+      .folio {
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft);
+      }
+      h1 { font-size: clamp(2rem, 1.3rem + 2.9vw, 3.4rem); line-height: 1; letter-spacing: -0.03em; }
+      p.lede { font-size: 1.15rem; line-height: 1.5; color: var(--soft); }
+      a {
+        display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1.25rem;
+        border-radius: 999px; background: var(--accent); color: var(--on-accent);
+        font-weight: 500; text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="stage" aria-hidden="true">
+        <span class="outline"></span>
+        <svg class="sticker" viewBox="0 0 100 100">
+          <path d="M50 6l12 28 30 3-23 20 7 30-26-16-26 16 7-30L8 37l30-3Z" fill="#f9d564" />
+        </svg>
+      </div>
+      <p class="folio">p. 404</p>
+      <h1>This sticker fell off.</h1>
+      <p class="lede">There&rsquo;s nothing at this address. Everything is on the first page.</p>
+      <a href="/my-portfolio/">Back to the portfolio <span aria-hidden="true">→</span></a>
+    </main>
+  </body>
+</html>

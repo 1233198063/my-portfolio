@@ -2,7 +2,8 @@
 <html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f3f1f0" />
     <!-- Apply a saved theme before first paint so the page never flashes the wrong one.
@@ -28,7 +29,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@500&family=Geist+Mono:wght@400;500&family=Geist:wght@300..600&family=Instrument+Serif:ital@0;1&family=Noto+Serif+SC:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@500&family=Geist+Mono:wght@400;500&family=Geist:wght@300..600&family=Instrument+Serif:ital@0;1&display=swap"
+    />
+    <!-- Chinese appears only in the four practice names, so fetch just those glyphs (keep in sync with practice.zh in content.js) -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&text=%E7%BB%98%E7%94%BB%E6%89%8B%E8%B4%A6%E6%91%84%E5%BD%B1%E4%B9%A6%E6%B3%95&display=swap"
     />
     <!--
       manifest.json provides metadata used when your web app is installed on a

@@ -1,6 +1,7 @@
 import { featuredProjects } from "../data/content";
-import { caseHref } from "../hooks/useHashRoute";
+import { caseHref, coverTransition } from "../hooks/useHashRoute";
 import Reveal from "./Reveal";
+import Sticker from "./Sticker";
 import ProjectCover from "./ProjectCover";
 import Stats from "./Stats";
 import "./Work.css";
@@ -14,7 +15,7 @@ function WorkCard({ project, index }) {
   const layout = LAYOUT[index % LAYOUT.length];
   return (
     <Reveal as="article" className={`work-card work-card--${layout}`} aria-labelledby={`${project.id}-title`}>
-      <div className={`work-card__plate plate plate--${project.id}`}>
+      <div className={`work-card__plate plate plate--${project.id}`} style={coverTransition(project.id)}>
         <div className="plate__inner">
           <ProjectCover project={project} />
         </div>
@@ -51,7 +52,7 @@ export default function Work() {
       <div className="container">
         <Reveal className="section-head">
           <div className="section-head__rule">
-            <span className="eyebrow">01</span>
+            <span className="eyebrow section-head__folio"><Sticker id="code" tilt={-8} /> p. 01</span>
             <span className="eyebrow">{String(featuredProjects.length).padStart(2, "0")} case studies</span>
           </div>
           <h2 id="work-title">Selected Work</h2>

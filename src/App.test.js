@@ -193,7 +193,7 @@ test('the studio shows all four practices', () => {
   const studio = screen.getByRole('region', { name: /made by hand/i });
   const names = within(studio).getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
   expect(names).toEqual(['绘画 Painting', '手账 Journaling', '摄影 Photography', '书法 Calligraphy']);
-  // No photos yet: each practice holds its place in the album
+  // No photos yet: each practice is previewed with what is coming
   expect(within(studio).getAllByText(/沙糖橘/).length).toBeGreaterThan(0);
 });
 
@@ -223,4 +223,10 @@ test('shows education and links the publication by DOI', () => {
     'href',
     'https://doi.org/10.1007/978-981-92-1546-1_29'
   );
+});
+
+test('an unknown case study says so, and leads back to the work', () => {
+  renderAt('#/work/not-a-project');
+  expect(screen.getByRole('heading', { level: 1, name: /this sticker fell off/i })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /back to the work/i })).toHaveAttribute('href', '#work');
 });

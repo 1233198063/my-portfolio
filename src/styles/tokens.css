@@ -58,7 +58,7 @@
   --swatch-rose: #d98aa6; /* paint swatches on the studio plate */
 
   /* Stickers in the hero bag: soft, flat fills with no outlines (shared by both themes) */
-  --st-plum: #7c3f98;
+  --st-plum: var(--color-light); /* the brand plum, so the bag matches the page */
   --st-lilac: #c3a3ef;
   --st-pink: #f797bb;
   --st-rose: #e86d98;
@@ -139,13 +139,18 @@
   --font-cjk: "Noto Serif SC", "Songti SC", "SimSun", serif;
   --font-hand: "Caveat", "Segoe Print", cursive; /* annotations only */
 
-  --text-xs: 0.75rem;
+  --text-xs: 0.75rem; /* the floor: nothing on the page is set smaller */
   --text-sm: 0.9375rem;
   --text-base: 1.0625rem;
   --text-lg: clamp(1.15rem, 1.05rem + 0.45vw, 1.35rem);
   --text-xl: clamp(1.45rem, 1.15rem + 1.2vw, 2.15rem);
+  --text-title: clamp(1.75rem, 1.3rem + 1.2vw, 2.4rem); /* feature card titles, compact stats */
   --text-2xl: clamp(2rem, 1.3rem + 2.9vw, 3.9rem);
-  --text-hero: clamp(2.1rem, 0.5rem + 5.2vw, 5.4rem); /* expanded letters: "Interfaces that make" fits one line */
+  --text-display: clamp(2.05rem, 1rem + 3vw, 3.7rem); /* the home hero: four lines beside the bag */
+  --text-stat: clamp(2.5rem, 1.6rem + 2.6vw, 4rem);
+  --text-hero: clamp(2.1rem, 0.5rem + 5.2vw, 5.4rem); /* case-study and contact openers */
+  --text-stat-lg: clamp(3rem, 1.8rem + 4vw, 5.5rem); /* impact numbers */
+  --text-hand: 1.4rem; /* Caveat runs small: annotations need the extra size */
 
   /* Space (4px base). Sections breathe; content inside them is tight */
   --space-1: 0.25rem;
@@ -177,4 +182,5 @@
   --duration-fast: 180ms;
   --duration-base: 320ms;
   --duration-slow: 700ms;
+  --duration-reveal: 450ms; /* scroll reveal: done before a fast scroll outruns it */
 }

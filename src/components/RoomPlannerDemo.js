@@ -15,6 +15,7 @@ const T = 10; // wall thickness
 const CUT = 12; // the front and right walls are cut down so the room can be seen
 const GRID = 10;
 const WALL_SNAP = 6; // an edge this close to a wall sticks flush to it
+const MIN_HIT = 32; // px: past WCAG 2.5.8's 24, short of 44 so the chair's target stays off the desk
 const DOOR = { x: 40, width: 90 }; // front wall, hinged at x, swinging into the room
 const WINDOW = { x0: 285, x1: 395, sill: 90, head: 210 };
 const WARDROBE_CLEARANCE = 60;
@@ -311,13 +312,13 @@ function Dim({ a, b, label, className = "" }) {
   const len = Math.hypot(bx - ax, by - ay) || 1;
   const [nx, ny] = [(-(by - ay) / len) * 4, ((bx - ax) / len) * 4]; // half a tick, across the line
   const [mx, my] = [(ax + bx) / 2, (ay + by) / 2];
-  const width = label.length * 6.1 + 8;
+  const width = label.length * 7.3 + 10; // 12px mono
   return (
     <g className={`rp-dim ${className}`.trim()}>
       <line x1={ax} y1={ay} x2={bx} y2={by} />
       <line x1={ax - nx} y1={ay - ny} x2={ax + nx} y2={ay + ny} />
       <line x1={bx - nx} y1={by - ny} x2={bx + nx} y2={by + ny} />
-      <rect x={mx - width / 2} y={my - 7} width={width} height={14} rx={2} />
+      <rect x={mx - width / 2} y={my - 8} width={width} height={16} rx={2} />
       <text x={mx} y={my}>{label}</text>
     </g>
   );
@@ -587,14 +588,17 @@ export default function RoomPlannerDemo() {
             const f = footprint(p, positions[p.id]);
             const [x0, y0] = P(f.x0, 0, f.z0);
             const [x1, y1] = P(f.x1, 0, f.z1);
+            // Small pieces shrink below a fingertip on phones; grow the target, not the drawing
+            const padX = Math.max(0, (MIN_HIT - (x1 - x0)) / 2);
+            const padY = Math.max(0, (MIN_HIT - (y1 - y0)) / 2);
             return (
               <rect
                 key={p.id}
                 className="rp-hit"
-                x={x0}
-                y={y0}
-                width={x1 - x0}
-                height={y1 - y0}
+                x={x0 - padX}
+                y={y0 - padY}
+                width={x1 - x0 + padX * 2}
+                height={y1 - y0 + padY * 2}
                 role="button"
                 tabIndex={0}
                 aria-label={`${p.name}, ${p.w} by ${p.d} cm`}

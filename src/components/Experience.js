@@ -1,7 +1,15 @@
 import { useState } from "react";
 import { experience } from "../data/content";
 import Reveal from "./Reveal";
+import Sticker from "./Sticker";
 import "./Experience.css";
+
+// "Nov. 2025 – Jan. 2026" -> "2025–26"; "Feb. 2026 – Present" -> "2026". The full dates follow
+// in small type, so this is only the rhythm of the column (hidden from assistive tech).
+const yearsOf = (period) => {
+  const [from, to] = period.match(/\d{4}/g) ?? [];
+  return to && to !== from ? `${from}–${to.slice(2)}` : from;
+};
 
 // Each role shows its summary and first bullet and folds the rest, so the page reads as a
 // timeline first. Every role starts folded; the case studies carry the detail.
@@ -14,8 +22,9 @@ function Job({ job, defaultOpen }) {
   const moreId = `${job.company.replace(/\W+/g, "-").toLowerCase()}-more`;
 
   return (
-    <Reveal as="li" className="job">
+    <li className="job">
       <div className="job__meta">
+        <p className="job__year" aria-hidden="true">{yearsOf(job.period)}</p>
         <p className="job__period">{job.period}</p>
         <p className="job__location">{job.location}</p>
       </div>
@@ -57,7 +66,7 @@ function Job({ job, defaultOpen }) {
 
         <p className="job__stack">{job.stack}</p>
       </div>
-    </Reveal>
+    </li>
   );
 }
 
@@ -67,7 +76,7 @@ export default function Experience() {
       <div className="container">
         <Reveal className="section-head">
           <div className="section-head__rule">
-            <span className="eyebrow">02</span>
+            <span className="eyebrow section-head__folio"><Sticker id="star" tilt={10} /> p. 02</span>
             <span className="eyebrow">Experience</span>
             <span className="eyebrow">2025 — now</span>
           </div>

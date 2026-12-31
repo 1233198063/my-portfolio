@@ -1,5 +1,6 @@
 import { about, education, publication } from "../data/content";
 import Reveal from "./Reveal";
+import Sticker from "./Sticker";
 import "./About.css";
 
 export default function About() {
@@ -8,7 +9,7 @@ export default function About() {
       <div className="container">
         <Reveal className="section-head">
           <div className="section-head__rule">
-            <span className="eyebrow">04</span>
+            <span className="eyebrow section-head__folio"><Sticker id="research" tilt={8} /> p. 04</span>
             <span className="eyebrow">About</span>
           </div>
         </Reveal>
@@ -18,7 +19,7 @@ export default function About() {
             <h2 id="about-title" className="about__statement">{about.intro}</h2>
           </Reveal>
 
-          <Reveal className="about__side" delay={120}>
+          <div className="about__side">
             <div className="about__block">
               <h3 className="eyebrow">Education</h3>
               <p className="about__title">{education.school}</p>
@@ -54,7 +55,7 @@ export default function About() {
                 ))}
               </dl>
             </div>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

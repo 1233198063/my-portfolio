@@ -288,7 +288,7 @@
 
 .principle__note {
   font-family: var(--font-hand);
-  font-size: 1.45rem;
+  font-size: var(--text-hand);
   line-height: 1.05;
   color: var(--color-light-ink);
   rotate: -2deg;
@@ -411,7 +411,7 @@
 }
 
 .stats--impact .stat__value {
-  font-size: clamp(3rem, 1.8rem + 4vw, 5.5rem);
+  font-size: var(--text-stat-lg);
 }
 
 .impact-outcomes {
@@ -458,4 +458,42 @@
 
 .case-next a:hover .button__arrow {
   transform: translateX(8px);
+}
+
+/* The project's sticker, pressed on at the corner of the title like a chapter badge */
+.case-hero__grid {
+  position: relative;
+}
+
+.case-hero__sticker {
+  position: absolute;
+  top: calc(-1 * var(--space-3));
+  right: 0;
+  width: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* Stacked, the title runs the full width: keep its words out from under the badge */
+@media (max-width: 999px) {
+  .case-hero__title {
+    padding-right: clamp(4rem, 3rem + 4vw, 7rem);
+  }
+}
+
+/* Side by side, the badge takes the top of the title's last column, clear of the intro */
+@media (min-width: 1000px) {
+  .case-hero__sticker {
+    position: static;
+    grid-column: 8;
+    grid-row: 1;
+    align-self: start;
+    justify-self: end;
+    width: 5.5rem;
+  }
+
+  .case-hero__title,
+  .case-hero__intro {
+    grid-row: 1;
+  }
 }

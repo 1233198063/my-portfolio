@@ -10,6 +10,7 @@ import About from "./components/About";
 import Archive from "./components/Archive";
 import Contact from "./components/Contact";
 import CaseStudy from "./components/CaseStudy";
+import NotFound from "./components/NotFound";
 
 const HOME_TITLE = `${profile.name} — ${profile.role}`;
 
@@ -34,19 +35,25 @@ const skipToMain = (event) => {
 function App() {
   const route = useHashRoute();
   const project = route.page === "case" ? featuredProjects.find((p) => p.id === route.id) : null;
-  const pageKey = project ? project.id : "home";
+  // "#/work/<id>" for a project that isn't there
+  const missing = route.page === "case" && !project;
+  const pageKey = project ? project.id : missing ? "not-found" : "home";
   const first = useRef(true);
 
   // A new page starts at its top; a section link (#work) lands on its section once home has rendered.
   useEffect(() => {
-    document.title = project ? `${project.title} — Case study · ${profile.name}` : HOME_TITLE;
+    document.title = project
+      ? `${project.title} — Case study · ${profile.name}`
+      : missing
+        ? `Page not found · ${profile.name}`
+        : HOME_TITLE;
     const isFirst = first.current;
     first.current = false;
     const target = !project && window.location.hash.length > 1 && document.getElementById(window.location.hash.slice(1));
     // On first load the browser looked for the anchor before React rendered it
     if (target) target.scrollIntoView?.({ behavior: "instant", block: "start" });
     else if (!isFirst) window.scrollTo({ top: 0, behavior: "instant" });
-  }, [pageKey, project]);
+  }, [pageKey, project, missing]);
 
   return (
     <>
@@ -54,7 +61,7 @@ function App() {
       <a className="skip-link" href="#main" onClick={skipToMain}>Skip to content</a>
       <Header pageKey={pageKey} />
       <main id="main" key={pageKey} className="page" tabIndex={-1}>
-        {project ? <CaseStudy project={project} /> : <Home />}
+        {project ? <CaseStudy project={project} /> : missing ? <NotFound /> : <Home />}
       </main>
       <Contact />
     </>

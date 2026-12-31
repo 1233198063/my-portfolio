@@ -42,7 +42,11 @@ export default function useTheme() {
       const y = rect ? rect.top + rect.height / 2 : 0;
       const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
 
+      // Marks this transition as the theme's, so its CSS leaves page-change transitions alone
+      const root = document.documentElement;
+      root.classList.add("is-theme-switch");
       const transition = document.startViewTransition(apply);
+      transition.finished.finally(() => root.classList.remove("is-theme-switch")).catch(() => {});
       transition.ready
         .then(() => {
           document.documentElement.animate(

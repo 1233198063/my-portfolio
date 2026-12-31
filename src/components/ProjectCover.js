@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import ProjectVisual from "./ProjectVisuals";
 import AttentionCompare from "./AttentionCompare";
+import CareerPathMap from "./CareerPathMap";
 
 const asset = (src) => `${process.env.PUBLIC_URL}/${src}`;
 
@@ -20,6 +21,8 @@ export default function ProjectCover({ project, live = false }) {
   const visual =
     project.cover?.visual === "attention" ? (
       <AttentionCompare images={project.cover.images} interactive={live} />
+    ) : project.cover?.visual === "career-path" ? (
+      <CareerPathMap />
     ) : (
       <ProjectVisual name={project.visual} />
     );

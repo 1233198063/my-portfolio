@@ -188,7 +188,7 @@ p {
 /* Handwritten note: used sparingly, for annotations only */
 .hand {
   font-family: var(--font-hand);
-  font-size: 1.35rem;
+  font-size: var(--text-hand);
   line-height: 1.1;
   color: var(--color-light-ink);
 }
@@ -296,7 +296,7 @@ p {
   border: 1px solid var(--color-line);
   border-radius: 999px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   letter-spacing: 0.01em;
   color: var(--color-text-soft);
 }
@@ -419,12 +419,12 @@ p {
   /* Scroll reveal: a short rise. The hidden state only exists when motion is welcome */
   .reveal:not(.is-visible) {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(10px);
   }
 
   .reveal {
-    transition: opacity var(--duration-slow) var(--ease-out),
-      transform var(--duration-slow) var(--ease-out);
+    transition: opacity var(--duration-reveal) var(--ease-out),
+      transform var(--duration-reveal) var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
   }
 }
@@ -438,9 +438,10 @@ p {
   white-space: nowrap;
 }
 
-/* Theme switch: the new theme opens out of the toggle (see useTheme.js) */
-::view-transition-old(root),
-::view-transition-new(root) {
+/* Theme switch: the new theme opens out of the toggle (see useTheme.js). Scoped to the
+   switch, so page changes keep the default cross-fade */
+:root.is-theme-switch::view-transition-old(root),
+:root.is-theme-switch::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
@@ -457,4 +458,40 @@ p {
     transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Print / Save as PDF: sections not yet scrolled to would otherwise print blank */
+@media print {
+  .reveal,
+  .contact__seal {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important; /* print takes its snapshot at once, not after a fade */
+  }
+}
+
+/* Page number of a section, with its sticker pressed on beside it */
+.section-head__folio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.section-head__folio .sticker-mark {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-block: -0.5rem; /* keeps the rule's height */
+}
+
+/* At night, screenshots and drawn demos are turned down a little so they don't outshine the
+   type; pointing at one brings it back to full brightness */
+:root[data-theme="dark"] .plate :is(img, .mock, .attn) {
+  filter: brightness(0.85) saturate(0.95);
+  transition: filter var(--duration-fast) ease-out, box-shadow var(--duration-slow) var(--ease-out);
+}
+
+:root[data-theme="dark"] :is(.work-card:hover, .plate:hover) .plate :is(img, .mock, .attn),
+:root[data-theme="dark"] .plate:hover :is(img, .mock, .attn) {
+  filter: none;
 }

@@ -1,6 +1,19 @@
 /* The studio reads as a journal spread: dot-grid paper, taped-in plates, handwritten scale */
 .studio {
+  z-index: 1; /* casts its shadow on the section below */
   background-color: var(--color-surface);
+  /* A sheet laid on the desk, lit from above like the lifted plates */
+  box-shadow: 0 -1px 0 var(--color-line), var(--shadow-soft);
+}
+
+/* The page's margin rule, as in a notebook */
+.studio::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--gutter) / 2);
+  width: 1px;
+  background: var(--color-mark);
 }
 
 .studio__grid {
@@ -33,14 +46,9 @@
 .studio__item--photography .studio__frame { aspect-ratio: 3 / 2; rotate: 0.3deg; }
 .studio__item--calligraphy .studio__frame { aspect-ratio: 3 / 4; rotate: -0.4deg; }
 
-.studio__frame.is-awaiting {
-  rotate: 0deg;
-  box-shadow: none;
-}
-
 /* Picked up: the photo straightens and lifts, as one does when you take it off the wall */
 @media (hover: hover) {
-  .studio__item:hover .studio__frame:not(.is-awaiting) {
+  .studio__item:hover .studio__frame {
     rotate: 0deg;
     transform: translateY(-6px);
     box-shadow: var(--shadow-lift);
@@ -92,56 +100,55 @@
   color: var(--color-text-soft);
 }
 
-/* ---------- A space held in the album ----------
-   A slightly darker patch of paper inside a pencil line, with four photo corners: where a
-   photo will be mounted. The note says what's coming. */
-.studio-slot {
-  position: relative;
+/* ---------- Not yet photographed ----------
+   One line per practice, what's coming in pencil. Until a photo is in, the studio is a short
+   note rather than a spread of empty frames */
+.studio--preview {
+  --section-pad: var(--space-8);
+}
+
+.studio__upcoming {
   display: grid;
-  place-content: center;
-  gap: var(--space-2);
-  height: 100%;
-  padding: var(--space-5);
-  border-radius: inherit;
-  background: color-mix(in srgb, var(--color-text) 4%, var(--color-surface));
-  text-align: center;
+  gap: var(--space-4);
 }
 
-.studio-slot::before {
-  content: "";
-  position: absolute;
-  inset: 7%;
-  border: 1px dashed color-mix(in srgb, var(--color-text) 22%, transparent);
-  border-radius: 2px;
+.studio__upcoming-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-line);
 }
 
-.studio-slot__corner {
-  position: absolute;
-  width: 2.1rem;
-  height: 2.1rem;
-  background: color-mix(in srgb, var(--color-text) 12%, var(--color-surface));
-}
-
-.studio-slot__corner--tl { top: 7%; left: 7%; clip-path: polygon(0 0, 100% 0, 0 100%); }
-.studio-slot__corner--tr { top: 7%; right: 7%; clip-path: polygon(0 0, 100% 0, 100% 100%); }
-.studio-slot__corner--bl { bottom: 7%; left: 7%; clip-path: polygon(0 0, 100% 100%, 0 100%); }
-.studio-slot__corner--br { bottom: 7%; right: 7%; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
-
-.studio-slot__note {
-  position: relative;
-  max-width: 16ch;
+.studio__awaiting {
+  margin-top: var(--space-2);
   font-family: var(--font-hand);
-  font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem);
-  line-height: 1.05;
+  font-size: var(--text-hand);
+  line-height: 1.1;
   color: var(--color-text-soft);
-  rotate: -2deg;
 }
 
-.studio-slot__soon {
-  position: relative;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-faint);
+/* The one piece of moving type on the site: as the studio scrolls in, "Made by hand" widens
+   along Archivo's width axis and its ink settles. Driven by scroll, so it can't outrun you */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #studio-title {
+      animation: studio-ink linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@keyframes studio-ink {
+  from {
+    font-stretch: 62%;
+    filter: blur(2.5px);
+    opacity: 0.55;
+  }
+  to {
+    font-stretch: var(--display-stretch);
+    filter: none;
+    opacity: 1;
+  }
 }

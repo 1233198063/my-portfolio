@@ -54,6 +54,18 @@
   color: var(--color-text);
 }
 
+/* Optical alignment: the opening quote hangs outside, so the letters line up with the text */
+.about__title--paper {
+  text-indent: -0.42em;
+}
+
+@supports (hanging-punctuation: first) {
+  .about__title--paper {
+    text-indent: 0;
+    hanging-punctuation: first;
+  }
+}
+
 .about__meta {
   font-size: var(--text-xs);
   color: var(--color-text-faint);
@@ -61,7 +73,9 @@
 
 .about__doi {
   justify-self: start;
-  margin-top: var(--space-2);
+  /* Padding in place of the top margin, pulled back below: a taller target, same layout */
+  padding-block: var(--space-2);
+  margin-bottom: calc(-1 * var(--space-2));
   font-size: var(--text-xs);
 }
 

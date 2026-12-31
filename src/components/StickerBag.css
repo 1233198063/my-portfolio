@@ -13,7 +13,7 @@
   left: 6cqw;
   top: 6.5cqw;
   font-family: var(--font-hand);
-  font-size: max(1.1rem, 3.6cqw);
+  font-size: max(var(--text-lg), 3.6cqw);
   line-height: 1.05;
   color: var(--color-light-ink);
   rotate: -2.5deg;
@@ -283,7 +283,7 @@
   border-radius: 999px;
   background: var(--color-text);
   color: var(--color-bg);
-  font-size: max(0.72rem, 1.9cqw);
+  font-size: max(var(--text-xs), 1.9cqw);
   font-weight: 500;
   white-space: nowrap;
   pointer-events: none;
@@ -446,7 +446,7 @@
   border-radius: 999px;
   background: var(--color-text);
   color: var(--color-bg);
-  font-size: max(0.72rem, 1.9cqw);
+  font-size: max(var(--text-xs), 1.9cqw);
   font-weight: 500;
   white-space: nowrap;
   pointer-events: none;

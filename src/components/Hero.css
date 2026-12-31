@@ -3,6 +3,35 @@
   padding-bottom: var(--space-section);
 }
 
+.hero__next {
+  display: none;
+}
+
+/* Desktop: exactly one screen, content centred, with the next section named at the foot */
+@media (min-width: 1000px) {
+  .hero {
+    position: relative;
+    display: grid;
+    align-content: center;
+    min-height: calc(100svh - var(--header-height));
+    padding-block: var(--space-7) var(--space-8);
+  }
+
+  .hero__next {
+    position: absolute;
+    bottom: var(--space-5);
+    display: inline-flex;
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+    text-decoration: none;
+    transition: color var(--duration-fast) ease;
+  }
+
+  .hero__next:hover {
+    color: var(--color-text);
+  }
+}
+
 /* Copy left, sticker bag right */
 .hero__grid {
   display: grid;
@@ -25,8 +54,23 @@
   .bag { grid-column: 8 / -1; }
 }
 
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-5);
+  margin-bottom: var(--space-4);
+}
+
+/* Pencilled, not printed: the one line of the hero that changes */
+.hero__now {
+  color: var(--color-text-soft);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
 .hero__title {
-  font-size: clamp(2.05rem, 1rem + 3vw, 3.7rem);
+  font-size: var(--text-display);
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -0.028em;

@@ -98,7 +98,7 @@
 
 .arch__node-num {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   font-weight: 400;
   color: var(--color-text-faint);
 }

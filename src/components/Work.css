@@ -65,12 +65,14 @@
 
 /* A real screenshot or a cover visual gets more of the plate than a drawn demo */
 .work-card__plate:has(> .plate__inner > img),
-.work-card__plate:has(.attn) {
+.work-card__plate:has(.attn),
+.work-card__plate:has(.cpath) {
   padding: clamp(1rem, 3.2vw, 2.75rem);
 }
 
 .work-card__plate:has(> .plate__inner > img) .plate__inner,
-.work-card__plate:has(.attn) .plate__inner {
+.work-card__plate:has(.attn) .plate__inner,
+.work-card__plate:has(.cpath) .plate__inner {
   width: 100%;
 }
 
@@ -110,7 +112,7 @@
 }
 
 .work-card--wide .work-card__title {
-  font-size: clamp(1.75rem, 1.25rem + 1.4vw, 2.6rem);
+  font-size: var(--text-title);
 }
 
 .work-card__link {
@@ -210,9 +212,19 @@
   font-family: var(--font-display);
   font-stretch: var(--display-stretch);
   font-weight: var(--display-weight);
-  font-size: clamp(2.5rem, 1.6rem + 2.6vw, 4rem);
+  font-size: var(--text-stat);
+  font-variant-numeric: tabular-nums; /* the count-up doesn't jitter in width */
   line-height: 1;
   white-space: nowrap;
+}
+
+.stat__unit {
+  font-family: var(--font-mono);
+  font-stretch: normal;
+  font-size: 0.45em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--color-text-soft);
 }
 
 .stat__label {
@@ -230,5 +242,29 @@
 }
 
 .stats--compact .stat__value {
-  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  font-size: var(--text-title);
+}
+
+/* Crop marks just outside each plate's corners, as on a print proof. Wide screens only:
+   on a phone they'd reach past the gutter */
+@media (min-width: 760px) {
+  .work-card__plate::after {
+    --crop: 12px; /* mark length */
+    --crop-gap: 6px; /* space between mark and plate */
+    --crop-at: calc(var(--crop) + var(--crop-gap));
+    content: "";
+    position: absolute;
+    inset: calc(-1 * var(--crop-at));
+    pointer-events: none;
+    background:
+      linear-gradient(var(--color-line-strong) 0 0) left 0 top var(--crop-at) / var(--crop) 1px,
+      linear-gradient(var(--color-line-strong) 0 0) left var(--crop-at) top 0 / 1px var(--crop),
+      linear-gradient(var(--color-line-strong) 0 0) right 0 top var(--crop-at) / var(--crop) 1px,
+      linear-gradient(var(--color-line-strong) 0 0) right var(--crop-at) top 0 / 1px var(--crop),
+      linear-gradient(var(--color-line-strong) 0 0) left 0 bottom var(--crop-at) / var(--crop) 1px,
+      linear-gradient(var(--color-line-strong) 0 0) left var(--crop-at) bottom 0 / 1px var(--crop),
+      linear-gradient(var(--color-line-strong) 0 0) right 0 bottom var(--crop-at) / var(--crop) 1px,
+      linear-gradient(var(--color-line-strong) 0 0) right var(--crop-at) bottom 0 / 1px var(--crop);
+    background-repeat: no-repeat;
+  }
 }
