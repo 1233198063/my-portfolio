@@ -192,9 +192,10 @@ test('the studio shows all four practices', () => {
   renderAt();
   const studio = screen.getByRole('region', { name: /made by hand/i });
   const names = within(studio).getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
-  expect(names).toEqual(['绘画 Painting', '手账 Journaling', '摄影 Photography', '书法 Calligraphy']);
-  // No photos yet: each practice is previewed with what is coming
-  expect(within(studio).getAllByText(/沙糖橘/).length).toBeGreaterThan(0);
+  // Photographed practices come first as plates; the rest are previewed with what is coming
+  expect(names).toEqual(['绘画 Painting', '书法 Calligraphy', '手账 Journaling', '摄影 Photography']);
+  expect(within(studio).getByAltText(/天下大美/)).toBeInTheDocument();
+  expect(within(studio).getByText(/a spread from my journal/i)).toBeInTheDocument();
 });
 
 test('older projects are listed in the archive, not the showcase', () => {

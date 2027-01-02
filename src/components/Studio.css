@@ -41,10 +41,10 @@
   transition: transform var(--duration-slow) var(--ease-out), box-shadow var(--duration-slow) var(--ease-out);
 }
 
-.studio__item--painting .studio__frame { aspect-ratio: 4 / 3; rotate: -0.5deg; }
+.studio__item--painting .studio__frame { aspect-ratio: 6 / 5; rotate: -0.5deg; }
 .studio__item--journal .studio__frame { aspect-ratio: 4 / 5; rotate: 0.6deg; }
 .studio__item--photography .studio__frame { aspect-ratio: 3 / 2; rotate: 0.3deg; }
-.studio__item--calligraphy .studio__frame { aspect-ratio: 3 / 4; rotate: -0.4deg; }
+.studio__item--calligraphy .studio__frame { aspect-ratio: 1 / 1; rotate: -0.4deg; }
 
 /* Picked up: the photo straightens and lifts, as one does when you take it off the wall */
 @media (hover: hover) {
@@ -110,6 +110,11 @@
 .studio__upcoming {
   display: grid;
   gap: var(--space-4);
+}
+
+/* Under the plates, the still-to-come list starts a new stretch of the page */
+.studio__grid + .studio__upcoming {
+  margin-top: var(--space-9);
 }
 
 .studio__upcoming-list {

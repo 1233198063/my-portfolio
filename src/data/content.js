@@ -487,7 +487,13 @@ export const studio = {
       zh: "绘画",
       en: "Painting",
       awaiting: "沙糖橘 · a watercolour",
-      images: [],
+      images: [
+        {
+          src: "studio/painting-summer-watermelon.jpg",
+          alt: "Framed Chinese brush painting of two watermelon slices and small orange fruit, with the character 夏 (summer) and a red seal",
+          caption: "夏, “Summer.” Ink and colour on rice paper.",
+        },
+      ],
     },
     {
       id: "journal",
@@ -508,7 +514,16 @@ export const studio = {
       zh: "书法",
       en: "Calligraphy",
       awaiting: "a piece of calligraphy",
-      images: [],
+      images: [
+        {
+          src: "studio/calligraphy-tianxia-damei.jpg",
+          alt: "Calligraphy of 天下大美 in regular script on rice paper, signed and sealed in red",
+          caption: "天下大美, “the great beauty of the world.” Regular script, ink on rice paper.",
+        },
+        { src: "studio/calligraphy-zizai.jpg", alt: "自在 (at ease), framed, on paper flecked with gold" },
+        { src: "studio/calligraphy-xiaoyin.jpg", alt: "Two framed versions of 小隐 (a quiet retreat), held side by side" },
+        { src: "studio/calligraphy-xile-bookmarks.jpg", alt: "Two bookmarks reading 喜樂 (joy), with tassels" },
+      ],
     },
   ],
 };
